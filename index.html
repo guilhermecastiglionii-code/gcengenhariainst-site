@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="GC Engenharia — Engenharia de Instalações. 10 anos de experiência em projetos de instalações prediais e das áreas comuns e de lazer: hidrossanitárias, elétricas/telecom e SPDA, da baixa renda ao alto padrão, em alvenaria de vedação, alvenaria estrutural, parede de concreto, drywall e Lightwall, e projetos nos Estados Unidos, em Revit, com atendimento em todo o território nacional — projetos que já nascem para a industrialização e a produção de kits (Lean Construction)." />
+    <link rel="canonical" href="https://gcengenhariainst.com.br/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="GC Engenharia" />
+    <meta property="og:title" content="GC Engenharia — Engenharia de Instalações" />
+    <meta property="og:description" content="Projetos de instalações prediais, áreas comuns e de lazer: hidrossanitárias, elétricas/telecom e SPDA. 10 anos de experiência, do estudo preliminar ao liberado para obra, em todo o território nacional." />
+    <meta property="og:url" content="https://gcengenhariainst.com.br/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='7' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' font-style='italic' fill='%23ffffff' letter-spacing='-2'%3EGC%3C/text%3E%3Ccircle cx='54' cy='16' r='5' fill='%230057ff'/%3E%3C/svg%3E" />
+    <title>GC Engenharia — Engenharia de Instalações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#ffffff;
+        --bg-2:#f4f4f2;
+        --ink:#0a0a0a;
+        --ink-2:#4a4a48;
+        --line:#0a0a0a;
+        --line-soft:#dcdcd8;
+        --accent:#0057ff;
+        --accent-ink:#ffffff;
+        --panel:#0a0a0a;
+        --panel-ink:#ffffff;
+        --panel-2:#bdbdb8;
+        --grid:rgba(10,10,10,.055);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0a0a0a;
+          --bg-2:#131312;
+          --ink:#f5f5f2;
+          --ink-2:#b8b8b2;
+          --line:#f5f5f2;
+          --line-soft:#2c2c2a;
+          --accent:#4d84ff;
+          --accent-ink:#ffffff;
+          --panel:#f5f5f2;
+          --panel-ink:#0a0a0a;
+          --panel-2:#4a4a48;
+          --grid:rgba(245,245,242,.06);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{transition:none !important; animation:none !important}
+      }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:17px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a{color:inherit}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+      .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+
+      /* ---------- topo ---------- */
+      header{
+        position:sticky;top:0;z-index:20;
+        background:var(--bg);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar{
+        display:flex;align-items:center;gap:28px;
+        min-height:72px;
+      }
+      .brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:44px;flex:none}
+      .brand svg{display:block}
+      .brand-name{line-height:1.1}
+      .brand-name strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em}
+      .brand-name span{display:block;font-size:12.5px;color:var(--ink-2);font-weight:500}
+      nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+      nav a{
+        text-decoration:none;font-weight:600;font-size:15px;
+        padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;
+      }
+      nav a:hover{color:var(--accent)}
+      .nav-cta{
+        border:1.5px solid var(--line);margin-left:10px;
+        transition:background .15s ease,color .15s ease;
+      }
+      .nav-cta:hover{background:var(--ink);color:var(--bg)}
+
+      /* ---------- hero ---------- */
+      .hero{
+        border-bottom:1px solid var(--line);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size:56px 56px;
+      }
+      .hero-grid{
+        display:grid;grid-template-columns:1.05fr .95fr;gap:48px;
+        padding:72px 0 64px;align-items:center;
+      }
+      .hero-tag{
+        display:inline-flex;align-items:center;gap:10px;
+        font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;
+        border:1px solid var(--line);padding:7px 12px;background:var(--bg);
+        margin:0 0 26px;
+      }
+      .hero-tag i{width:8px;height:8px;background:var(--accent);border-radius:50%;flex:none}
+      h1{
+        margin:0 0 22px;
+        font-size:clamp(38px,5.2vw,64px);
+        line-height:1.04;font-weight:800;letter-spacing:-.025em;
+      }
+      h1 em{font-style:italic;color:var(--accent)}
+      .hero-sub{margin:0 0 32px;font-size:19px;color:var(--ink-2);max-width:34em}
+      .hero-sub strong{color:var(--ink)}
+      .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;
+        min-height:52px;padding:12px 22px;
+        font-weight:700;font-size:16px;text-decoration:none;
+        border:1.5px solid var(--line);
+        transition:background .15s ease,color .15s ease,border-color .15s ease;
+        cursor:pointer;font-family:inherit;background:transparent;color:var(--ink);
+      }
+      .btn-primary{background:var(--ink);color:var(--bg)}
+      .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+      .btn-ghost{background:var(--bg)}
+      .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+      .hero-facts{
+        display:flex;flex-wrap:wrap;gap:0;margin-top:40px;
+        border-top:1px solid var(--line-soft);
+      }
+      .hero-facts div{padding:14px 22px 0 0;margin-right:22px}
+      .hero-facts dt{
+        font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+        color:var(--ink-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;
+      }
+      .hero-facts dd{margin:0;font-weight:700;font-size:16px}
+
+      .diagram{
+        border:1.5px solid var(--line);background:var(--bg);
+        padding:20px 20px 14px;
+      }
+      .diagram-head{
+        display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        padding-bottom:14px;border-bottom:1px solid var(--line-soft);margin-bottom:8px;
+      }
+      .diagram-head strong{font-size:15px;font-weight:800}
+      .diagram-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+      .diagram svg{width:100%;height:auto;display:block}
+      .trace{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:.45;transition:opacity .2s ease,stroke .2s ease}
+      .pad{fill:var(--bg);stroke:var(--ink);stroke-width:2.5;opacity:.35;transition:opacity .2s ease,stroke .2s ease,fill .2s ease}
+      .trace-label{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;fill:var(--ink-2);transition:fill .2s ease}
+      .diagram[data-active] .trace{opacity:.12}
+      .diagram[data-active] .pad{opacity:.15}
+      .diagram[data-active] .trace-label{fill:var(--ink-2);opacity:.55}
+      .diagram[data-active="agua"] .t-agua,
+      .diagram[data-active="esgoto"] .t-esgoto,
+      .diagram[data-active="drenagem"] .t-drenagem,
+      .diagram[data-active="gas"] .t-gas,
+      .diagram[data-active="eletrica"] .t-eletrica,
+      .diagram[data-active="telecom"] .t-telecom{opacity:1;stroke:var(--accent);stroke-width:4}
+      .diagram[data-active="agua"] .p-agua,
+      .diagram[data-active="esgoto"] .p-esgoto,
+      .diagram[data-active="drenagem"] .p-drenagem,
+      .diagram[data-active="gas"] .p-gas,
+      .diagram[data-active="eletrica"] .p-eletrica,
+      .diagram[data-active="telecom"] .p-telecom{opacity:1;stroke:var(--accent);fill:var(--accent)}
+      .diagram[data-active="agua"] .l-agua,
+      .diagram[data-active="esgoto"] .l-esgoto,
+      .diagram[data-active="drenagem"] .l-drenagem,
+      .diagram[data-active="gas"] .l-gas,
+      .diagram[data-active="eletrica"] .l-eletrica,
+      .diagram[data-active="telecom"] .l-telecom{fill:var(--accent);opacity:1}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line-soft)}
+      .chip{
+        min-height:40px;padding:8px 14px;cursor:pointer;
+        font-family:inherit;font-size:14px;font-weight:600;
+        background:transparent;color:var(--ink);
+        border:1px solid var(--line-soft);border-radius:999px;
+        transition:border-color .15s ease,background .15s ease,color .15s ease;
+      }
+      .chip:hover{border-color:var(--accent);color:var(--accent)}
+      .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+      /* ---------- seções ---------- */
+      section{padding:76px 0}
+      .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+      .sec-num{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;color:var(--accent)}
+      h2{margin:0;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+      .sec-sub{margin:0 0 44px;color:var(--ink-2);font-size:18px;max-width:42em}
+
+      .services{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+      .service{border:1.5px solid var(--line);padding:34px 32px 12px;background:var(--bg)}
+      .service-icon{margin-bottom:20px;color:var(--accent)}
+      .service h3{margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:-.015em}
+      .service > p{margin:0 0 24px;color:var(--ink-2)}
+      .service ul{list-style:none;margin:0;padding:0}
+      .service li{
+        display:flex;align-items:baseline;gap:14px;
+        padding:15px 0;border-top:1px solid var(--line-soft);
+        font-weight:700;font-size:17px;
+      }
+      .service li .mono{font-size:12.5px;color:var(--ink-2);font-weight:500}
+      .service li span:last-child{margin-left:auto;font-weight:500;font-size:14.5px;color:var(--ink-2);text-align:right}
+
+      /* ---------- escopo ---------- */
+      .scope{margin-top:24px;border:1.5px solid var(--line);background:var(--bg-2);color:var(--ink)}
+      .scope-head{padding:34px 32px 28px}
+      .scope-head .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em}
+      .scope-head h3{margin:0 0 10px;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.12;max-width:22em}
+      .scope-head p{margin:0;color:var(--ink-2);font-size:16.5px;max-width:46em}
+      .scope-head p strong{color:var(--ink)}
+      .scope-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-soft)}
+      .scope-col{padding:26px 32px 30px}
+      .scope-col + .scope-col{border-left:1px solid var(--line-soft)}
+      .scope-col h4{margin:0 0 14px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+      .scope-col ul{list-style:none;margin:0;padding:0}
+      .scope-col li{display:flex;gap:12px;padding:9px 0;font-size:16px;font-weight:600}
+      .scope-in li::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+      .scope-out{color:var(--ink-2)}
+      .scope-out li{font-weight:500}
+      .scope-out li::before{content:"—";flex:none}
+
+      /* ---------- industrialização / lean ---------- */
+      .lean{margin-top:24px;border:1.5px solid var(--line);background:var(--bg)}
+      .lean-head{padding:34px 32px 28px;border-bottom:1px solid var(--line-soft)}
+      .lean-head .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em}
+      .lean-head h3{margin:0 0 10px;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.12;max-width:22em}
+      .lean-head p{margin:0;color:var(--ink-2);font-size:16.5px;max-width:48em}
+      .lean-head p strong{color:var(--ink)}
+      .lean-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+      .lean-item{padding:26px 24px 30px}
+      .lean-item + .lean-item{border-left:1px solid var(--line-soft)}
+      .lean-item .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:34px}
+      .lean-item h4{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+      .lean-item p{margin:0;color:var(--ink-2);font-size:15px}
+      .lean-how{border-top:1px solid var(--line-soft);background:var(--bg-2);padding:26px 32px 30px}
+      .lean-how h4{margin:0 0 16px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+      .lean-how ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
+      .lean-how li{display:flex;gap:12px;padding:7px 0;font-size:15.5px;font-weight:600}
+      .lean-how li::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+      @media (max-width:900px){
+        .lean-grid{grid-template-columns:1fr 1fr}
+        .lean-item:nth-child(3){border-left:none}
+        .lean-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
+      }
+      @media (max-width:560px){
+        .lean-head{padding:28px 22px 24px}
+        .lean-grid{grid-template-columns:1fr}
+        .lean-item + .lean-item{border-left:none;border-top:1px solid var(--line-soft)}
+        .lean-item .mono{margin-bottom:18px}
+        .lean-how{padding:24px 22px 26px}
+        .lean-how ul{grid-template-columns:1fr}
+      }
+
+      .alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--line);background:var(--bg)}
+      .phase{padding:30px 26px 34px;position:relative}
+      .phase + .phase{border-left:1px solid var(--line-soft)}
+      .phase-num{
+        font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;
+        color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:52px;
+      }
+      .phase-num::after{content:"";height:1px;background:var(--line-soft);flex:1}
+      .phase:last-child .phase-num::after{background:transparent}
+      .phase h3{margin:0 0 10px;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+      .phase p{margin:0;color:var(--ink-2);font-size:15.5px}
+      .phases-note{margin:22px 0 0;color:var(--ink-2);font-size:16px}
+      .phases-note strong{color:var(--ink)}
+
+      /* ---------- sobre ---------- */
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+      .about-grid p{margin:0 0 18px;font-size:18px;color:var(--ink-2)}
+      .about-grid p strong{color:var(--ink)}
+      .about-list{border-top:1.5px solid var(--line)}
+      .about-list div{
+        display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+        padding:18px 0;border-bottom:1px solid var(--line-soft);
+      }
+      .about-list dt{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em}
+      .about-list dd{margin:0;font-weight:700;text-align:right}
+
+      .exp{margin-top:56px;border:1.5px solid var(--line)}
+      .exp-head{
+        display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+        padding:30px 32px;border-bottom:1px solid var(--line-soft);
+      }
+      .exp-years{
+        font-size:clamp(52px,6vw,76px);font-weight:900;font-style:italic;
+        letter-spacing:-.03em;line-height:1;color:var(--accent);flex:none;
+      }
+      .exp-years small{display:block;font-size:14px;font-weight:700;font-style:normal;letter-spacing:.02em;color:var(--ink);margin-top:6px}
+      .exp-head div:last-child{flex:1;min-width:min(320px,100%)}
+      .exp-head h3{margin:0 0 8px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+      .exp-head p{margin:0;color:var(--ink-2);font-size:16.5px;max-width:46em}
+      .exp-head p strong{color:var(--ink)}
+      .walls{display:grid;grid-template-columns:repeat(5,1fr)}
+      .wall{padding:26px 20px 30px}
+      .wall + .wall{border-left:1px solid var(--line-soft)}
+      .wall .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:34px}
+      .wall h4{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+      .wall p{margin:0;color:var(--ink-2);font-size:15px}
+      .exp-usa{
+        display:grid;grid-template-columns:1fr auto;gap:20px 44px;align-items:center;
+        padding:30px 32px;border-top:1px solid var(--line-soft);background:var(--bg-2);
+      }
+      .exp-usa .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
+      .exp-usa h4{margin:0 0 8px;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.15;letter-spacing:-.015em}
+      .exp-usa p{margin:0;color:var(--ink-2);font-size:16px;max-width:44em}
+      .exp-usa p strong{color:var(--ink)}
+      .exp-usa-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;list-style:none;margin:0;padding:0;max-width:300px}
+      .exp-usa-tags li{
+        padding:8px 14px;font-size:14px;font-weight:700;
+        background:var(--bg);border:1px solid var(--line);border-radius:999px;
+      }
+
+      /* ---------- contato ---------- */
+      .contact{background:var(--panel);color:var(--panel-ink)}
+      .contact .sec-num{color:var(--accent)}
+      .contact-sub{color:var(--panel-2);margin:0 0 40px;font-size:18px;max-width:38em}
+      .contact-big{
+        display:inline-block;font-size:clamp(26px,5.5vw,44px);font-weight:800;
+        letter-spacing:-.02em;text-decoration:none;line-height:1.15;
+        border-bottom:3px solid var(--accent);padding-bottom:6px;
+      }
+      .contact-big:hover{color:var(--accent)}
+      .contact-big small{display:block;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--panel-2);margin-bottom:8px}
+      .contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;align-items:center}
+      .contact .btn{border-color:var(--panel-ink);color:var(--panel-ink)}
+      .contact .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      .contact .btn-primary:hover{background:transparent;color:var(--accent)}
+      .contact .btn-ghost{background:transparent}
+      .contact .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+      .contact-place{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--panel-2)}
+
+      /* ---------- instagram ---------- */
+      .ig-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
+      .ig-phone{border:1.5px solid var(--line);background:var(--bg);padding:26px 24px 24px;width:100%;min-width:0}
+      .ig-head{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+      .ig-avatar{
+        width:78px;height:78px;border-radius:50%;flex:none;
+        border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
+        font-weight:900;font-style:italic;font-size:30px;letter-spacing:-.03em;background:var(--bg-2);
+      }
+      .ig-handle{font-weight:800;font-size:19px;line-height:1.2;word-break:break-all}
+      .ig-cat{color:var(--ink-2);font-size:14px}
+      .ig-name{font-weight:700;margin:0}
+      .ig-bio{margin:2px 0 0;font-size:15px;line-height:1.5}
+      .ig-link{margin:10px 0 0;font-weight:700;color:var(--accent);font-size:15px}
+      .ig-card-foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+      .ig-card-foot .btn{width:100%;justify-content:center}
+      .ig-side{min-width:0}
+      .ig-side h3{margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+      .ig-side > p{margin:0 0 8px;color:var(--ink-2);font-size:17px;max-width:36em}
+      .ig-themes{list-style:none;margin:22px 0 30px;padding:0;border-top:1px solid var(--line-soft)}
+      .ig-themes li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:16px;font-weight:600}
+      .ig-themes li::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+      .ig-actions{display:flex;flex-wrap:wrap;gap:12px}
+      .service-wide{grid-column:1/-1}
+      .service-wide ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+
+      footer{padding:34px 0 44px}
+      .foot{
+        display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline;justify-content:space-between;
+      }
+      .foot-brand{font-weight:800}
+      .foot-brand span{font-weight:500;color:var(--ink-2)}
+      .foot-note{margin:0;font-size:13px;color:var(--ink-2);max-width:52em}
+      .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+      .foot-links a{font-weight:700;font-size:14.5px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+      .foot-links a:hover{color:var(--accent)}
+
+      @media (max-width:900px){
+        .hero-grid{grid-template-columns:1fr;gap:40px;padding:52px 0 52px}
+        .services{grid-template-columns:1fr}
+        .phases{grid-template-columns:1fr 1fr}
+        .phase:nth-child(3){border-left:none}
+        .phase:nth-child(n+3){border-top:1px solid var(--line-soft)}
+        .about-grid{grid-template-columns:1fr;gap:36px}
+        .walls{grid-template-columns:1fr 1fr}
+        .wall:nth-child(3){border-left:none}
+        .wall:nth-child(n+3){border-top:1px solid var(--line-soft)}
+        .wall:nth-child(5){grid-column:1/-1;border-left:none}
+        .ig-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+        .ig-phone{max-width:440px}
+        nav a:not(.nav-cta){display:none}
+        section{padding:56px 0}
+      }
+      @media (max-width:560px){
+        .wrap{padding:0 18px}
+        .brand-name span{display:none}
+        .phases{grid-template-columns:1fr}
+        .phase + .phase{border-left:none;border-top:1px solid var(--line-soft)}
+        .phase-num{margin-bottom:26px}
+        .scope-head{padding:28px 22px 24px}
+        .scope-grid{grid-template-columns:1fr}
+        .scope-col{padding:24px 22px 26px}
+        .scope-col + .scope-col{border-left:none;border-top:1px solid var(--line-soft)}
+        .service{padding:28px 22px 8px}
+        .service li span:last-child{display:none}
+        .contact-place{margin-left:0;width:100%}
+        .hero-facts div{margin-right:14px;padding-right:14px}
+        .service-wide ul{grid-template-columns:1fr}
+        .exp{margin-top:40px}
+        .exp-head{padding:26px 22px;gap:18px}
+        .walls{grid-template-columns:1fr}
+        .wall:nth-child(5){grid-column:auto}
+        .wall + .wall{border-left:none;border-top:1px solid var(--line-soft)}
+        .wall .mono{margin-bottom:18px}
+        .exp-usa{grid-template-columns:1fr;padding:26px 22px}
+        .exp-usa-tags{justify-content:flex-start;max-width:none}
+      }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "GC Engenharia",
+      "legalName": "CASTIGLIONI ENGENHARIA E CONSULTORIA LTDA",
+      "slogan": "Engenharia de Instalações",
+      "description": "Projetos de instalações prediais e das áreas comuns e de lazer: hidrossanitárias, elétricas/telecom e SPDA, em todas as fases do projeto, com projetos que já nascem para a industrialização e a produção de kits (Lean Construction).",
+      "url": "https://gcengenhariainst.com.br/",
+      "telephone": "+55-16-99633-2043",
+      "areaServed": "BR",
+      "founder": { "@type": "Person", "name": "Guilherme Castiglioni", "jobTitle": "Engenheiro civil" },
+      "sameAs": ["https://www.instagram.com/gcengenhariainst/"]
+    }
+    </script>
+  </head>
+  <body>
+
+    <header>
+      <div class="wrap topbar">
+        <a class="brand" href="#topo" aria-label="GC Engenharia — início">
+          <!-- Logo: GC em itálico com trilhas de circuito -->
+          <svg width="58" height="42" viewBox="0 0 58 42" role="img" aria-label="GC">
+            <text x="0" y="31" font-family="Archivo, sans-serif" font-size="34" font-weight="900" font-style="italic" fill="currentColor" letter-spacing="-2">GC</text>
+            <path d="M40 8 H50 V16" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="50" cy="19" r="3" fill="var(--accent)"/>
+            <path d="M34 36 H46" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="49.5" cy="36" r="3" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+          </svg>
+          <span class="brand-name">
+            <strong>GC Engenharia</strong>
+            <span>Engenharia de Instalações</span>
+          </span>
+        </a>
+        <nav aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#fases">Fases do projeto</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#instagram">Instagram</a>
+          <a class="nav-cta" href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hero-tag"><i aria-hidden="true"></i> Instalações prediais · áreas comuns e de lazer</p>
+            <h1>Do estudo preliminar ao <em>liberado para obra.</em></h1>
+            <p class="hero-sub">
+              A <strong>GC Engenharia</strong> é especializada nas instalações
+              <strong>da edificação e das áreas comuns e de lazer</strong>:
+              <strong>hidrossanitárias</strong>, <strong>elétricas/telecom</strong> e
+              <strong>SPDA</strong> (proteção contra descargas atmosféricas),
+              em todas as fases do projeto, trabalhando em
+              <strong>Revit</strong>. E cada projeto já nasce para a
+              <strong>industrialização</strong>: pensado para facilitar a
+              <strong>produção de kits</strong> e a montagem na obra, na lógica do
+              <strong>Lean Construction</strong>, com atendimento em <strong>todo o território nacional</strong>.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+              <a class="btn btn-ghost" href="#servicos">Ver os serviços</a>
+            </div>
+            <dl class="hero-facts">
+              <div><dt>Escopo</dt><dd>Predial + áreas comuns</dd></div>
+              <div><dt>Experiência</dt><dd>10 anos</dd></div>
+              <div><dt>Obras</dt><dd>Baixa renda ao alto padrão</dd></div>
+              <div><dt>Atendimento</dt><dd>Todo o território nacional</dd></div>
+              <div><dt>Método</dt><dd>Lean Construction · kits</dd></div>
+              <div><dt>Ferramenta</dt><dd>Revit</dd></div>
+            </dl>
+          </div>
+
+          <div class="diagram" id="diagram" aria-label="Diagrama dos sistemas projetados">
+            <div class="diagram-head">
+              <strong>Sistemas projetados</strong>
+              <span>toque para destacar</span>
+            </div>
+            <svg viewBox="0 0 640 400" role="img" aria-label="Trilhas de circuito representando água, esgoto, drenagem, gás, elétrica e telecom">
+              <!-- água -->
+              <path class="trace t-agua" d="M70 60 H300 V120 H470"/>
+              <circle class="pad p-agua" cx="70" cy="60" r="8"/>
+              <circle class="pad p-agua" cx="478" cy="120" r="8"/>
+              <text class="trace-label l-agua" x="492" y="126">ÁGUA</text>
+              <!-- esgoto -->
+              <path class="trace t-esgoto" d="M70 130 H200 V200 H380 V160 H470"/>
+              <circle class="pad p-esgoto" cx="70" cy="130" r="8"/>
+              <circle class="pad p-esgoto" cx="478" cy="160" r="8"/>
+              <text class="trace-label l-esgoto" x="492" y="166">ESGOTO</text>
+              <!-- drenagem -->
+              <path class="trace t-drenagem" d="M70 200 H140 V280 H320 V230 H470"/>
+              <circle class="pad p-drenagem" cx="70" cy="200" r="8"/>
+              <circle class="pad p-drenagem" cx="478" cy="230" r="8"/>
+              <text class="trace-label l-drenagem" x="492" y="236">DRENAGEM</text>
+              <!-- gás -->
+              <path class="trace t-gas" d="M70 270 H240 V330 H470"/>
+              <circle class="pad p-gas" cx="70" cy="270" r="8"/>
+              <circle class="pad p-gas" cx="478" cy="330" r="8"/>
+              <text class="trace-label l-gas" x="492" y="336">GÁS</text>
+              <!-- elétrica -->
+              <path class="trace t-eletrica" d="M120 30 V90 H420 V60 H540"/>
+              <circle class="pad p-eletrica" cx="120" cy="30" r="8"/>
+              <circle class="pad p-eletrica" cx="548" cy="60" r="8"/>
+              <text class="trace-label l-eletrica" x="492" y="46">ELÉTRICA</text>
+              <!-- telecom -->
+              <path class="trace t-telecom" d="M120 370 V310 H430 V285 H540"/>
+              <circle class="pad p-telecom" cx="120" cy="370" r="8"/>
+              <circle class="pad p-telecom" cx="548" cy="285" r="8"/>
+              <text class="trace-label l-telecom" x="492" y="271">TELECOM</text>
+            </svg>
+            <div class="chips" role="group" aria-label="Destacar um sistema no diagrama">
+              <button class="chip" type="button" data-system="agua" aria-pressed="false">Água</button>
+              <button class="chip" type="button" data-system="esgoto" aria-pressed="false">Esgoto</button>
+              <button class="chip" type="button" data-system="drenagem" aria-pressed="false">Drenagem</button>
+              <button class="chip" type="button" data-system="gas" aria-pressed="false">Gás</button>
+              <button class="chip" type="button" data-system="eletrica" aria-pressed="false">Elétrica</button>
+              <button class="chip" type="button" data-system="telecom" aria-pressed="false">Telecom</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SERVIÇOS ================= -->
+      <section id="servicos">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">01</span><h2>Serviços</h2></div>
+          <p class="sec-sub">Instalações e SPDA projetados de forma integrada para a edificação e suas áreas comuns e de lazer — casas, prédios, comércios e galpões, em todo o território nacional.</p>
+
+          <div class="services">
+            <article class="service">
+              <svg class="service-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 10 H26 V22 H38"/>
+                <circle cx="6" cy="10" r="3.2" fill="currentColor" stroke="none"/>
+                <path d="M6 34 H18 V26"/>
+                <circle cx="38" cy="22" r="3.2"/>
+                <circle cx="6" cy="34" r="3.2"/>
+              </svg>
+              <h3>Instalações hidrossanitárias</h3>
+              <p>Os sistemas internos de água e saneamento da edificação e das áreas comuns e de lazer.</p>
+              <ul>
+                <li><span class="mono">H1</span> Água <span>distribuição interna predial</span></li>
+                <li><span class="mono">H2</span> Esgoto <span>coleta interna da edificação</span></li>
+                <li><span class="mono">H3</span> Drenagem <span>pluvial predial e das áreas comuns</span></li>
+                <li><span class="mono">H4</span> Gás <span>distribuição interna</span></li>
+              </ul>
+            </article>
+
+            <article class="service">
+              <svg class="service-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M24 4 L10 26 H20 L16 40 L34 16 H23 Z"/>
+              </svg>
+              <h3>Instalações elétricas e telecom</h3>
+              <p>Os sistemas internos de energia e comunicação da edificação e das áreas comuns e de lazer, projetados junto aos demais para evitar conflito em obra.</p>
+              <ul>
+                <li><span class="mono">E1</span> Elétricas <span>quadros e circuitos internos</span></li>
+                <li><span class="mono">E2</span> Telecom <span>infraestrutura interna de comunicação</span></li>
+              </ul>
+            </article>
+
+            <article class="service service-wide">
+              <svg class="service-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M25 3 L12 24 H21 L17 35"/>
+                <path d="M6 41 H38"/>
+                <path d="M13 41 L17 35 M31 41 L27 35 M22 41 V35"/>
+              </svg>
+              <h3>SPDA — proteção contra descargas atmosféricas</h3>
+              <p>O sistema de para-raios da edificação, projetado conforme a NBR 5419 e compatibilizado com a estrutura e as demais instalações desde o início.</p>
+              <ul>
+                <li><span class="mono">D1</span> Análise de risco <span>necessidade e nível de proteção</span></li>
+                <li><span class="mono">D2</span> Captação <span>malha e captores na cobertura</span></li>
+                <li><span class="mono">D3</span> Descidas <span>condutores até o solo</span></li>
+                <li><span class="mono">D4</span> Aterramento <span>eletrodos e equipotencialização</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="scope">
+            <div class="scope-head">
+              <span class="mono">Especialização predial</span>
+              <h3>Foco total na edificação — e nas áreas comuns e de lazer</h3>
+              <p>
+                A GC Engenharia concentra o trabalho onde a instalação encontra o
+                <strong>uso do dia a dia</strong>: dentro da edificação e nas áreas
+                compartilhadas do condomínio. É essa especialização que permite projetar
+                cada disciplina pensando na execução, na compatibilização e na manutenção
+                — <strong>sem dispersar para as redes de infraestrutura do empreendimento</strong>.
+              </p>
+            </div>
+            <div class="scope-grid">
+              <div class="scope-col scope-in">
+                <h4>Dentro do escopo</h4>
+                <ul>
+                  <li>Unidades e pavimentos da edificação</li>
+                  <li>Áreas comuns — halls, garagens e áreas técnicas</li>
+                  <li>Áreas de lazer do condomínio</li>
+                  <li>SPDA da edificação</li>
+                </ul>
+              </div>
+              <div class="scope-col scope-out">
+                <h4>Fora do escopo</h4>
+                <ul>
+                  <li>Abastecimento do empreendimento</li>
+                  <li>Drenagem do empreendimento</li>
+                  <li>Redes de esgoto do empreendimento</li>
+                  <li>Entrada de energia</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lean">
+            <div class="lean-head">
+              <span class="mono">Industrialização + Lean Construction</span>
+              <h3>O projeto já nasce para virar kit</h3>
+              <p>
+                As instalações são projetadas pensando na
+                <strong>produção industrializada</strong>: traçados padronizados e
+                repetíveis entre unidades e pavimentos, para facilitar a
+                <strong>fabricação de kits hidrossanitários e elétricos</strong> e a
+                montagem na obra. É o <strong>Lean Construction</strong> aplicado ao
+                projeto — eliminar o desperdício antes de ele chegar ao canteiro.
+              </p>
+            </div>
+            <div class="lean-grid">
+              <article class="lean-item">
+                <span class="mono">L1</span>
+                <h4>Menos tempo</h4>
+                <p>O kit chega pronto e a montagem é rápida: menos tempo de instalação por unidade e um cronograma mais previsível.</p>
+              </article>
+              <article class="lean-item">
+                <span class="mono">L2</span>
+                <h4>Menos mão de obra</h4>
+                <p>O trabalho repetitivo sai do canteiro e vai para a produção controlada. Na obra, montar é simples e pede equipe menor.</p>
+              </article>
+              <article class="lean-item">
+                <span class="mono">L3</span>
+                <h4>Menos desperdício de material</h4>
+                <p>Cortes e comprimentos definidos em projeto: compra na medida, menos sobra, menos perda e menos entulho.</p>
+              </article>
+              <article class="lean-item">
+                <span class="mono">L4</span>
+                <h4>Mais produtividade</h4>
+                <p>Repetição padronizada entrega mais unidades com a mesma equipe, com a mesma qualidade de unidade para unidade.</p>
+              </article>
+            </div>
+            <div class="lean-how">
+              <h4>Como isso entra no projeto</h4>
+              <ul>
+                <li>Padronização de traçados e pontos entre unidades e pavimentos</li>
+                <li>Posições repetíveis, pensadas para o kit e para a montagem</li>
+                <li>Identificação por unidade e tipo, para produzir e entregar na sequência da obra</li>
+                <li>Quantitativos confiáveis a partir do modelo em Revit, para produção e compra</li>
+                <li>Compatibilização entre disciplinas antes da fabricação — o conflito se resolve no projeto, não no canteiro</li>
+                <li>Canteiro mais limpo e seguro, com menos corte e menos improviso em obra</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FASES ================= -->
+      <section id="fases" class="alt">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">02</span><h2>Todas as fases do projeto</h2></div>
+          <p class="sec-sub">A GC Engenharia acompanha o projeto do início ao fim — ou entra na fase em que o seu projeto estiver.</p>
+
+          <div class="phases">
+            <article class="phase">
+              <div class="phase-num">FASE 01</div>
+              <h3>Estudo preliminar</h3>
+              <p>Primeiras definições dos sistemas e dos caminhos das instalações, junto ao estudo da edificação.</p>
+            </article>
+            <article class="phase">
+              <div class="phase-num">FASE 02</div>
+              <h3>Anteprojeto</h3>
+              <p>Os sistemas ganham forma e posição, compatibilizados com a arquitetura e entre si.</p>
+            </article>
+            <article class="phase">
+              <div class="phase-num">FASE 03</div>
+              <h3>Projeto executivo</h3>
+              <p>Detalhamento completo das instalações, com as informações necessárias para executar — e para produzir os kits.</p>
+            </article>
+            <article class="phase">
+              <div class="phase-num">FASE 04</div>
+              <h3>Liberado para obra</h3>
+              <p>Revisão final e entrega do projeto pronto para ser executado no canteiro.</p>
+            </article>
+          </div>
+
+          <p class="phases-note">Todo o trabalho é feito em <strong>Revit</strong>, do estudo preliminar à entrega final, já pensando na <strong>industrialização</strong> e na produção de kits para a obra — <strong>Lean Construction</strong> desde a primeira fase.</p>
+        </div>
+      </section>
+
+      <!-- ================= SOBRE ================= -->
+      <section id="sobre">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">03</span><h2>Sobre a GC Engenharia</h2></div>
+          <div class="about-grid">
+            <div>
+              <p>
+                A GC Engenharia é o escritório de <strong>Guilherme Castiglioni</strong>,
+                engenheiro civil dedicado a uma
+                especialidade: <strong>engenharia de instalações</strong>.
+              </p>
+              <p>
+                São <strong>10 anos de experiência</strong>, de obras de
+                <strong>baixa renda</strong> a obras de <strong>alto padrão</strong>,
+                projetando instalações hidrossanitárias — água, esgoto, drenagem e gás —,
+                elétricas, de telecom e de SPDA, em todas as fases do projeto.
+                O foco é <strong>somente a parte predial e as áreas comuns e de
+                lazer</strong>: as redes de infraestrutura do empreendimento ficam
+                fora do escopo.
+              </p>
+              <p>
+                É conhecimento <strong>tanto em projeto quanto na prática e na
+                execução em obra</strong>. Por isso o projeto já nasce pensando no
+                <strong>dia a dia do canteiro</strong>: como cada disciplina passa, se
+                fixa e se compatibiliza dentro de cada sistema construtivo —
+                <strong>alvenaria de vedação</strong>,
+                <strong>alvenaria estrutural</strong>,
+                <strong>parede de concreto</strong>, <strong>drywall</strong> e
+                <strong>Lightwall</strong> — para a instalação funcionar na execução,
+                e não só no desenho. Isso inclui
+                projetar já pensando na <strong>industrialização</strong>: instalações
+                padronizadas para <strong>virar kits</strong>, otimizando tempo, mão de
+                obra e materiais e aumentando a produtividade da obra, na lógica do
+                <strong>Lean Construction</strong>.
+              </p>
+              <p>
+                Atende clientes em <strong>todo o território nacional</strong> e também nos
+                <strong>Estados Unidos</strong>, onde tem experiência em projetos de
+                instalações em edificações em <strong>drywall</strong> — incluindo
+                <strong>esgoto</strong>, <strong>drenagem</strong> e
+                <strong>instalações elétricas</strong>.
+              </p>
+            </div>
+            <dl class="about-list">
+              <div><dt>Responsável</dt><dd>Guilherme Castiglioni</dd></div>
+              <div><dt>Formação</dt><dd>Engenheiro civil</dd></div>
+              <div><dt>Experiência</dt><dd>10 anos</dd></div>
+              <div><dt>Obras</dt><dd>Baixa renda ao alto padrão</dd></div>
+              <div><dt>Sistemas construtivos</dt><dd>Alvenaria, parede de concreto, drywall e Lightwall</dd></div>
+              <div><dt>Especialidade</dt><dd>Predial, áreas comuns e de lazer + SPDA</dd></div>
+              <div><dt>Ferramenta</dt><dd>Revit</dd></div>
+              <div><dt>Projetos nos EUA</dt><dd>Drywall, esgoto, drenagem e elétrica</dd></div>
+              <div><dt>Atendimento</dt><dd>Todo o território nacional e EUA</dd></div>
+            </dl>
+          </div>
+
+          <div class="exp">
+            <div class="exp-head">
+              <div class="exp-years">10<small>anos de experiência</small></div>
+              <div>
+                <h3>Da baixa renda ao alto padrão, em todos os sistemas construtivos</h3>
+                <p>
+                  Conhecimento <strong>tanto em projeto quanto na prática e na execução
+                  em obra</strong>. Cada sistema de parede muda a sistemática das
+                  instalações, e o projeto considera isso desde o início,
+                  <strong>disciplina por disciplina</strong> — água, esgoto, drenagem,
+                  gás, elétrica, telecom e SPDA — já pensando em como vai ser executado,
+                  para não virar retrabalho na obra.
+                </p>
+              </div>
+            </div>
+            <div class="walls">
+              <article class="wall">
+                <span class="mono">S1</span>
+                <h4>Alvenaria de vedação</h4>
+                <p>Rasgos, passagens e caixas posicionados para a execução seguir a sequência da obra, sem quebra desnecessária.</p>
+              </article>
+              <article class="wall">
+                <span class="mono">S2</span>
+                <h4>Alvenaria estrutural</h4>
+                <p>Instalações pensadas sem rasgar bloco estrutural: shafts, prumadas e passagens previstas na modulação.</p>
+              </article>
+              <article class="wall">
+                <span class="mono">S3</span>
+                <h4>Parede de concreto</h4>
+                <p>Passagens, caixas e esperas definidas antes da concretagem, porque depois não tem ajuste.</p>
+              </article>
+              <article class="wall">
+                <span class="mono">S4</span>
+                <h4>Drywall</h4>
+                <p>Caminhos entre montantes, reforços e pontos de fixação compatibilizados com a estrutura leve.</p>
+              </article>
+              <article class="wall">
+                <span class="mono">S5</span>
+                <h4>Lightwall</h4>
+                <p>Painéis pré-moldados de concreto leve: pontos e passagens previstos na paginação dos painéis, antes da montagem.</p>
+              </article>
+            </div>
+            <div class="exp-usa">
+              <div>
+                <span class="mono">Experiência internacional</span>
+                <h4>Projetos de instalações nos Estados Unidos</h4>
+                <p>
+                  Experiência com projetos para o mercado americano, em edificações em
+                  <strong>drywall</strong>, abrangendo as instalações de
+                  <strong>esgoto</strong> e <strong>drenagem</strong> e também as
+                  <strong>instalações elétricas</strong>.
+                </p>
+              </div>
+              <ul class="exp-usa-tags" aria-label="Áreas da experiência nos Estados Unidos">
+                <li>Drywall</li>
+                <li>Esgoto</li>
+                <li>Drenagem</li>
+                <li>Elétrica</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INSTAGRAM ================= -->
+      <section id="instagram" class="alt">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">04</span><h2>GC Engenharia no Instagram</h2></div>
+          <p class="sec-sub">Acompanhe o dia a dia dos projetos de instalações e SPDA da GC Engenharia.</p>
+
+          <div class="ig-grid">
+            <div class="ig-phone" aria-label="Perfil da GC Engenharia no Instagram">
+              <div class="ig-head">
+                <div class="ig-avatar" aria-hidden="true">GC</div>
+                <div>
+                  <div class="ig-handle">@gcengenhariainst</div>
+                  <div class="ig-cat">Serviço de engenharia</div>
+                </div>
+              </div>
+              <p class="ig-name">GC Engenharia | Instalações Prediais</p>
+              <p class="ig-bio">Instalações prediais, áreas comuns e de lazer<br>Hidrossanitário • Elétrico • Telecom • SPDA<br>Atendimento em todo o território nacional</p>
+              <p class="ig-link">gcengenhariainst.com.br</p>
+              <div class="ig-card-foot">
+                <a class="btn btn-primary" href="https://www.instagram.com/gcengenhariainst/" target="_blank" rel="noopener">Seguir no Instagram</a>
+              </div>
+            </div>
+
+            <div class="ig-side">
+              <h3>Projeto, obra e norma — sem enrolação</h3>
+              <p>
+                No <strong>@gcengenhariainst</strong> a GC Engenharia mostra como as
+                instalações são pensadas: do modelo em Revit à montagem na obra,
+                passando pela compatibilização entre disciplinas e pela produção de kits.
+              </p>
+              <ul class="ig-themes">
+                <li>Bastidores de projeto em Revit</li>
+                <li>Compatibilização: o conflito resolvido no projeto, não no canteiro</li>
+                <li>Industrialização e kits para a obra</li>
+                <li>SPDA e dicas de norma aplicadas ao dia a dia</li>
+              </ul>
+              <div class="ig-actions">
+                <a class="btn btn-primary" href="https://www.instagram.com/gcengenhariainst/" target="_blank" rel="noopener">Ver o perfil</a>
+                <a class="btn btn-ghost" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener">Pedir orçamento</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTATO ================= -->
+      <section id="contato" class="contact">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">05</span><h2>Contato</h2></div>
+          <p class="contact-sub">Tem uma edificação — ou as áreas comuns e de lazer dela — precisando das instalações? Peça um orçamento pelo WhatsApp. Atendemos em todo o território nacional.</p>
+          <a class="contact-big" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener"><small>WhatsApp</small>(16) 99633-2043</a>
+          <div class="contact-row">
+            <a class="btn btn-primary" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/gcengenhariainst/" target="_blank" rel="noopener">@gcengenhariainst no Instagram</a>
+            <span class="contact-place">Atendimento em todo o território nacional</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <p class="foot-brand" style="margin:0">GC Engenharia <span>— Engenharia de Instalações</span></p>
+        <nav class="foot-links" aria-label="Links de contato">
+          <a href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/gcengenhariainst/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+        </nav>
+        <p class="foot-note">© <span id="year">2026</span> CASTIGLIONI ENGENHARIA E CONSULTORIA LTDA · Instalações prediais, áreas comuns e de lazer e SPDA · Atendimento em todo o território nacional.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Destaca um sistema por vez no diagrama do topo.
+        var diagram = document.getElementById('diagram');
+        var chips = diagram.querySelectorAll('.chip');
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var system = chip.getAttribute('data-system');
+            var already = diagram.getAttribute('data-active') === system;
+            if (already) {
+              diagram.removeAttribute('data-active');
+            } else {
+              diagram.setAttribute('data-active', system);
+            }
+            chips.forEach(function (c) {
+              c.setAttribute('aria-pressed', String(!already && c === chip));
+            });
+          });
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
