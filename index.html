@@ -332,6 +332,87 @@
         background:var(--bg);border:1px solid var(--line);border-radius:999px;
       }
 
+      /* ---------- projeto 3D / BIM ---------- */
+      .bim-grid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:24px;align-items:start}
+      .bim-viewer{border:1.5px solid var(--line);background:var(--bg);min-width:0}
+      .bim-viewer-head{
+        display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+        padding:16px 20px;border-bottom:1px solid var(--line-soft);
+      }
+      .bim-viewer-head strong{font-size:16px;font-weight:800}
+      .bim-viewer-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+      .bim-stage{
+        position:relative;height:600px;overflow:hidden;touch-action:none;cursor:grab;
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size:44px 44px;
+      }
+      .bim-stage:active{cursor:grabbing}
+      .bim-stage canvas{display:block;width:100%;height:100%}
+      .bim-hint{
+        position:absolute;left:14px;bottom:14px;margin:0;pointer-events:none;
+        font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);
+        background:var(--bg);border:1px solid var(--line-soft);padding:6px 10px;
+      }
+      .bim-zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+      .bim-zoom button{
+        width:44px;height:44px;font-size:20px;font-weight:700;line-height:1;cursor:pointer;
+        background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-family:inherit;
+      }
+      .bim-zoom button:hover{border-color:var(--accent);color:var(--accent)}
+      .bim-fallback{padding:48px 28px;color:var(--ink-2);font-size:16px;max-width:34em}
+      .bim-fallback strong{color:var(--ink)}
+      .bim-controls{
+        display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;
+        padding:16px 20px;border-top:1px solid var(--line-soft);
+      }
+      .bim-explode{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600}
+      .bim-explode input[type="range"]{width:150px;accent-color:var(--accent);min-height:44px;cursor:pointer}
+      .bim-controls .chip{margin-left:auto}
+      .bim-side{min-width:0}
+      .bim-side h3{margin:0 0 10px;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+      .bim-side > p{margin:0 0 20px;color:var(--ink-2);font-size:16px}
+      .bim-side > p strong{color:var(--ink)}
+      .bim-toggles{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+      .bim-toggles li{border-bottom:1px solid var(--line-soft)}
+      .bim-toggle{
+        display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+        background:transparent;border:none;color:var(--ink);font-family:inherit;
+        padding:12px 4px;min-height:52px;
+        transition:opacity .15s ease;
+      }
+      .bim-toggle .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1.5px solid rgba(0,0,0,.25)}
+      .bim-toggle .bim-toggle-name{font-weight:800;font-size:16px}
+      .bim-toggle .bim-toggle-desc{display:block;font-weight:500;font-size:13.5px;color:var(--ink-2)}
+      .bim-toggle .bim-toggle-state{
+        margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+        color:var(--accent);text-transform:uppercase;letter-spacing:.06em;flex:none;
+      }
+      .bim-toggle[aria-pressed="false"]{opacity:.42}
+      .bim-toggle[aria-pressed="false"] .bim-toggle-state{color:var(--ink-2)}
+      .bim-toggle:hover .bim-toggle-name{color:var(--accent)}
+      .bim-ifc{margin-top:22px;border:1.5px solid var(--line);background:var(--bg-2);padding:22px}
+      .bim-ifc .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
+      .bim-ifc h4{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.2}
+      .bim-ifc p{margin:0;color:var(--ink-2);font-size:15px}
+      .bim-ifc p strong{color:var(--ink)}
+      @media (max-width:1000px){
+        .bim-grid{grid-template-columns:minmax(0,1fr)}
+        .bim-stage{height:500px}
+        .bim-toggles{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+      }
+      @media (max-width:560px){
+        .bim-stage{height:420px}
+        .bim-viewer-head{padding:14px 16px}
+        .bim-controls{padding:14px 16px}
+        .bim-controls .chip{margin-left:0}
+        .bim-explode{width:100%}
+        .bim-explode input[type="range"]{flex:1;width:auto}
+        .bim-toggles{grid-template-columns:1fr}
+        .bim-hint{max-width:calc(100% - 130px)}
+      }
+
       /* ---------- contato ---------- */
       .contact{background:var(--panel);color:var(--panel-ink)}
       .contact .sec-num{color:var(--accent)}
@@ -468,6 +549,7 @@
         <nav aria-label="Navegação principal">
           <a href="#servicos">Serviços</a>
           <a href="#fases">Fases do projeto</a>
+          <a href="#projeto-3d">Projeto 3D</a>
           <a href="#sobre">Sobre</a>
           <a href="#instagram">Instagram</a>
           <a class="nav-cta" href="#contato">Contato</a>
@@ -504,7 +586,7 @@
               <div><dt>Obras</dt><dd>Baixa renda ao alto padrão</dd></div>
               <div><dt>Atendimento</dt><dd>Todo o território nacional</dd></div>
               <div><dt>Método</dt><dd>Lean Construction · kits</dd></div>
-              <div><dt>Ferramenta</dt><dd>Revit</dd></div>
+              <div><dt>Ferramenta</dt><dd>Revit · BIM/IFC</dd></div>
             </dl>
           </div>
 
@@ -724,14 +806,68 @@
             </article>
           </div>
 
-          <p class="phases-note">Todo o trabalho é feito em <strong>Revit</strong>, do estudo preliminar à entrega final, já pensando na <strong>industrialização</strong> e na produção de kits para a obra — <strong>Lean Construction</strong> desde a primeira fase.</p>
+          <p class="phases-note">Todo o trabalho é feito em <strong>Revit</strong>, do estudo preliminar à entrega final, já pensando na <strong>industrialização</strong> e na produção de kits para a obra — <strong>Lean Construction</strong> desde a primeira fase. O modelo pode ser compartilhado em <strong>IFC</strong> para compatibilização com arquitetura, estrutura e construtora, como no exemplo 3D a seguir.</p>
+        </div>
+      </section>
+
+      <!-- ================= PROJETO 3D / BIM ================= -->
+      <section id="projeto-3d">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">03</span><h2>Veja um projeto em 3D</h2></div>
+          <p class="sec-sub">É assim que as instalações nascem na GC Engenharia: modeladas em Revit, disciplina por disciplina, compatibilizadas antes de chegar à obra. Gire o modelo, aproxime e ligue ou desligue cada sistema.</p>
+
+          <div class="bim-grid">
+            <div class="bim-viewer">
+              <div class="bim-viewer-head">
+                <strong>Pavimento tipo — instalações completas</strong>
+                <span>modelo de exemplo · BIM</span>
+              </div>
+              <div class="bim-stage" id="bim-stage" role="img" aria-label="Modelo 3D interativo de um prédio de três pavimentos com as instalações coloridas por disciplina: água, esgoto, pluvial, gás, elétrica, telecom e SPDA">
+                <div class="bim-fallback" id="bim-fallback" hidden>
+                  <p><strong>O visualizador 3D não carregou neste navegador.</strong></p>
+                  <p>O modelo mostra três pavimentos com água, esgoto, pluvial, gás, elétrica, telecom e SPDA coloridos por disciplina, modelados em Revit e compartilháveis em IFC. Fale com a GC Engenharia pelo WhatsApp para ver um modelo do seu projeto.</p>
+                </div>
+                <p class="bim-hint">arraste para girar · pinça ou +/− para aproximar</p>
+                <div class="bim-zoom">
+                  <button type="button" id="bim-zoom-out" aria-label="Afastar o modelo">−</button>
+                  <button type="button" id="bim-zoom-in" aria-label="Aproximar o modelo">+</button>
+                </div>
+              </div>
+              <div class="bim-controls">
+                <button class="chip" type="button" id="bim-rotate" aria-pressed="true">Girar automaticamente</button>
+                <label class="bim-explode" for="bim-explode">Afastar pavimentos
+                  <input type="range" id="bim-explode" min="0" max="100" value="0" step="1" />
+                </label>
+                <button class="chip" type="button" id="bim-reset">Reiniciar vista</button>
+              </div>
+            </div>
+
+            <div class="bim-side">
+              <h3>Cada disciplina na sua cor</h3>
+              <p>Toque em um sistema para <strong>mostrar ou esconder</strong> no modelo. É essa separação que permite conferir prumadas, ramais e conflitos com a estrutura e com as outras disciplinas — <strong>no projeto, não no canteiro</strong>.</p>
+              <ul class="bim-toggles">
+                <li><button class="bim-toggle" type="button" data-discipline="agua" aria-pressed="true"><span class="dot" style="background:#0057ff"></span><span><span class="bim-toggle-name">Água</span><span class="bim-toggle-desc">Prumada e ramais de distribuição</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="esgoto" aria-pressed="true"><span class="dot" style="background:#b45309"></span><span><span class="bim-toggle-name">Esgoto</span><span class="bim-toggle-desc">Coleta dos aparelhos até a prumada</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="pluvial" aria-pressed="true"><span class="dot" style="background:#0891b2"></span><span><span class="bim-toggle-name">Pluvial</span><span class="bim-toggle-desc">Ralos da cobertura e descidas</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="gas" aria-pressed="true"><span class="dot" style="background:#ca8a04"></span><span><span class="bim-toggle-name">Gás</span><span class="bim-toggle-desc">Distribuição interna até os pontos de uso</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="eletrica" aria-pressed="true"><span class="dot" style="background:#dc2626"></span><span><span class="bim-toggle-name">Elétrica</span><span class="bim-toggle-desc">Quadro, circuitos e pontos de luz</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="telecom" aria-pressed="true"><span class="dot" style="background:#7c3aed"></span><span><span class="bim-toggle-name">Telecom</span><span class="bim-toggle-desc">Infraestrutura interna de comunicação</span></span><span class="bim-toggle-state">visível</span></button></li>
+                <li><button class="bim-toggle" type="button" data-discipline="spda" aria-pressed="true"><span class="dot" style="background:#16a34a"></span><span><span class="bim-toggle-name">SPDA</span><span class="bim-toggle-desc">Captação na cobertura e descidas</span></span><span class="bim-toggle-state">visível</span></button></li>
+              </ul>
+              <div class="bim-ifc">
+                <span class="mono">BIM · IFC</span>
+                <h4>Modelo aberto para compatibilizar</h4>
+                <p>O projeto em Revit pode ser exportado e compartilhado em <strong>IFC</strong>, o formato aberto do BIM. Assim, arquitetura, estrutura e construtora conferem as instalações no modelo deles, <strong>sem depender do mesmo software</strong> — e o conflito aparece na tela, não na obra.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ================= SOBRE ================= -->
-      <section id="sobre">
+      <section id="sobre" class="alt">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">03</span><h2>Sobre a GC Engenharia</h2></div>
+          <div class="sec-head"><span class="sec-num">04</span><h2>Sobre a GC Engenharia</h2></div>
           <div class="about-grid">
             <div>
               <p>
@@ -778,7 +914,7 @@
               <div><dt>Obras</dt><dd>Baixa renda ao alto padrão</dd></div>
               <div><dt>Sistemas construtivos</dt><dd>Alvenaria, parede de concreto, drywall e Lightwall</dd></div>
               <div><dt>Especialidade</dt><dd>Predial, áreas comuns e de lazer + SPDA</dd></div>
-              <div><dt>Ferramenta</dt><dd>Revit</dd></div>
+              <div><dt>Ferramenta</dt><dd>Revit · BIM/IFC</dd></div>
               <div><dt>Projetos nos EUA</dt><dd>Drywall, esgoto, pluvial e elétrica</dd></div>
               <div><dt>Atendimento</dt><dd>Todo o território nacional e EUA</dd></div>
             </dl>
@@ -849,9 +985,9 @@
       </section>
 
       <!-- ================= INSTAGRAM ================= -->
-      <section id="instagram" class="alt">
+      <section id="instagram">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">04</span><h2>GC Engenharia no Instagram</h2></div>
+          <div class="sec-head"><span class="sec-num">05</span><h2>GC Engenharia no Instagram</h2></div>
           <p class="sec-sub">Acompanhe o dia a dia dos projetos de instalações e SPDA da GC Engenharia.</p>
 
           <div class="ig-grid">
@@ -896,7 +1032,7 @@
       <!-- ================= CONTATO ================= -->
       <section id="contato" class="contact">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">05</span><h2>Contato</h2></div>
+          <div class="sec-head"><span class="sec-num">06</span><h2>Contato</h2></div>
           <p class="contact-sub">Tem uma edificação — ou as áreas comuns e de lazer dela — precisando das instalações? Peça um orçamento pelo WhatsApp ou por e-mail. Atendemos em todo o território nacional.</p>
           <div class="contact-channels">
             <a class="contact-big" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais." target="_blank" rel="noopener"><small>WhatsApp</small>(16) 99633-2043</a>
@@ -947,6 +1083,421 @@
         });
 
         document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      (function () {
+        // Visualizador 3D do modelo de exemplo (pavimento tipo).
+        // Estrutura pronta para trocar pelo modelo real exportado em IFC.
+        var stage = document.getElementById('bim-stage');
+        var fallback = document.getElementById('bim-fallback');
+        var toggles = Array.prototype.slice.call(document.querySelectorAll('.bim-toggle'));
+        var rotateBtn = document.getElementById('bim-rotate');
+        var resetBtn = document.getElementById('bim-reset');
+        var explodeInput = document.getElementById('bim-explode');
+
+        function fail() {
+          fallback.hidden = false;
+          toggles.concat([rotateBtn, resetBtn, explodeInput,
+            document.getElementById('bim-zoom-in'),
+            document.getElementById('bim-zoom-out')]).forEach(function (el) {
+            el.disabled = true;
+          });
+        }
+        if (!window.THREE) { fail(); return; }
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (e) { fail(); return; }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.domElement.setAttribute('aria-hidden', 'true');
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a86, 0.95));
+        var sun = new THREE.DirectionalLight(0xffffff, 0.75);
+        sun.position.set(14, 22, 10);
+        scene.add(sun);
+        var fill = new THREE.DirectionalLight(0xffffff, 0.3);
+        fill.position.set(-16, 10, -12);
+        scene.add(fill);
+
+        var COLORS = {
+          agua: 0x0057ff, esgoto: 0xb45309, pluvial: 0x0891b2, gas: 0xca8a04,
+          eletrica: 0xdc2626, telecom: 0x7c3aed, spda: 0x16a34a
+        };
+        var disciplineMats = {};
+        Object.keys(COLORS).forEach(function (name) {
+          disciplineMats[name] = new THREE.MeshStandardMaterial({
+            color: COLORS[name], roughness: 0.45, metalness: 0.08
+          });
+        });
+
+        // Materiais da arquitetura, ajustados ao tema claro/escuro.
+        var slabMat = new THREE.MeshStandardMaterial({ roughness: 0.9 });
+        var wallMat = new THREE.MeshStandardMaterial({
+          roughness: 0.9, transparent: true, opacity: 0.16, depthWrite: false
+        });
+        var glassMat = new THREE.MeshStandardMaterial({
+          color: 0x9fd4e8, roughness: 0.2, transparent: true, opacity: 0.35, depthWrite: false
+        });
+        var fixtureMat = new THREE.MeshStandardMaterial({ roughness: 0.6 });
+        var counterMat = new THREE.MeshStandardMaterial({ roughness: 0.8 });
+        var darkMat = new THREE.MeshStandardMaterial({ color: 0x333331, roughness: 0.7 });
+        var edgeMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.28 });
+        var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        function applyTheme() {
+          var dark = darkQuery.matches;
+          slabMat.color.set(dark ? 0x262624 : 0xdcdcd6);
+          wallMat.color.set(dark ? 0x5b6b82 : 0xaebfd6);
+          wallMat.opacity = dark ? 0.2 : 0.16;
+          fixtureMat.color.set(dark ? 0x3d3d3a : 0xf2f2ee);
+          counterMat.color.set(dark ? 0x2e2e2b : 0xc9c9c2);
+          edgeMat.color.set(dark ? 0xf5f5f2 : 0x0a0a0a);
+        }
+        applyTheme();
+        if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
+
+        var disciplines = {};
+        Object.keys(COLORS).forEach(function (name) { disciplines[name] = []; });
+        var floorGroups = [];
+        var FLOOR_H = 3;
+
+        function register(name, obj, parent) {
+          parent.add(obj);
+          if (name) disciplines[name].push(obj);
+          return obj;
+        }
+        function box(parent, name, w, h, d, x, y, z, material, edges) {
+          var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+          mesh.position.set(x, y, z);
+          if (edges) {
+            mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), edgeMat));
+          }
+          return register(name, mesh, parent);
+        }
+        function cylinder(parent, name, r, h, x, y, z, material) {
+          var mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), material);
+          mesh.position.set(x, y, z);
+          return register(name, mesh, parent);
+        }
+        var UP = new THREE.Vector3(0, 1, 0);
+        function pipe(parent, name, ax, ay, az, bx, by, bz, r) {
+          var a = new THREE.Vector3(ax, ay, az);
+          var b = new THREE.Vector3(bx, by, bz);
+          var dir = b.clone().sub(a);
+          var len = dir.length();
+          var mesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(r, r, len, 14), disciplineMats[name]);
+          mesh.position.copy(a).add(b).multiplyScalar(0.5);
+          mesh.quaternion.setFromUnitVectors(UP, dir.normalize());
+          return register(name, mesh, parent);
+        }
+        function point(parent, name, r, x, y, z) {
+          var mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), disciplineMats[name]);
+          mesh.position.set(x, y, z);
+          return register(name, mesh, parent);
+        }
+
+        function buildFloor(index) {
+          var g = new THREE.Group();
+          g.position.y = index * FLOOR_H;
+          scene.add(g);
+          floorGroups.push(g);
+
+          // Arquitetura fantasma: laje, paredes e divisórias.
+          box(g, null, 12, 0.25, 8, 0, -0.125, 0, slabMat, true);
+          var wallBack = box(g, null, 12, 2.7, 0.15, 0, 1.35, -4, wallMat, true);
+          var wallFront = box(g, null, 12, 2.7, 0.15, 0, 1.35, 4, wallMat, true);
+          var wallLeft = box(g, null, 0.15, 2.7, 8, -6, 1.35, 0, wallMat, true);
+          var wallRight = box(g, null, 0.15, 2.7, 8, 6, 1.35, 0, wallMat, true);
+          var partA = box(g, null, 0.12, 2.7, 3.5, -2, 1.35, -2.25, wallMat, false);
+          var partB = box(g, null, 4, 2.7, 0.12, -4, 1.35, -0.5, wallMat, false);
+          [wallBack, wallFront, wallLeft, wallRight, partA, partB].forEach(function (w) {
+            w.renderOrder = 2;
+          });
+          // Shaft das prumadas.
+          var shaft = box(g, null, 1.1, 2.7, 1.0, -1.45, 1.35, -3.45, wallMat, true);
+          shaft.renderOrder = 2;
+
+          // Aparelhos e mobiliário fixo.
+          box(g, null, 0.45, 0.55, 0.18, -4.6, 0.75, -3.78, fixtureMat, true); // caixa do vaso
+          cylinder(g, null, 0.21, 0.4, -4.6, 0.2, -3.35, fixtureMat);
+          cylinder(g, null, 0.25, 0.07, -4.6, 0.44, -3.35, fixtureMat);
+          box(g, null, 0.85, 0.08, 0.52, -3.3, 0.86, -3.66, fixtureMat, true); // lavatório
+          box(g, null, 0.18, 0.82, 0.18, -3.3, 0.41, -3.7, fixtureMat, false);
+          var glassA = box(g, null, 0.04, 2.0, 1.5, -4.3, 1.0, -1.3, glassMat, false);
+          var glassB = box(g, null, 1.7, 2.0, 0.04, -5.15, 1.0, -0.58, glassMat, false);
+          glassA.renderOrder = 3; glassB.renderOrder = 3;
+          box(g, null, 2.2, 0.9, 0.65, 4.3, 0.45, -3.6, counterMat, true); // bancada da pia
+          box(g, null, 0.85, 0.06, 0.45, 4.3, 0.92, -3.6, darkMat, false);
+          box(g, null, 0.65, 0.9, 0.65, 2.9, 0.45, -3.6, fixtureMat, true); // fogão
+          box(g, null, 0.65, 0.04, 0.65, 2.9, 0.92, -3.6, darkMat, false);
+          box(g, null, 0.6, 0.85, 0.55, 5.45, 0.43, -2.2, fixtureMat, true); // tanque
+          box(g, null, 0.7, 1.0, 0.12, 0.6, 1.5, -3.86, fixtureMat, true); // quadro elétrico
+          box(g, 'eletrica', 0.7, 0.1, 0.04, 0.6, 1.92, -3.79, disciplineMats.eletrica, false);
+          box(g, 'telecom', 0.52, 0.62, 0.34, 1.45, 1.9, -3.72, disciplineMats.telecom, false); // rack
+          box(g, 'gas', 0.4, 0.5, 0.24, 5.78, 1.5, -1.2, disciplineMats.gas, false); // medidor
+
+          // ÁGUA — prumada no shaft, ramais altos e descidas aos aparelhos.
+          pipe(g, 'agua', -1.8, 0, -3.6, -1.8, FLOOR_H, -3.6, 0.065);
+          pipe(g, 'agua', -1.8, 2.25, -3.6, -4.6, 2.25, -3.6, 0.055);
+          pipe(g, 'agua', -4.6, 2.25, -3.6, -4.6, 0.95, -3.6, 0.045);
+          pipe(g, 'agua', -3.3, 2.25, -3.6, -3.3, 0.92, -3.6, 0.045);
+          pipe(g, 'agua', -4.6, 2.25, -3.6, -5.5, 2.25, -3.6, 0.05);
+          pipe(g, 'agua', -5.5, 2.25, -3.6, -5.5, 2.25, -1.3, 0.05);
+          pipe(g, 'agua', -5.5, 2.25, -1.3, -5.5, 2.02, -1.3, 0.04);
+          cylinder(g, 'agua', 0.15, 0.05, -5.5, 2.0, -1.3, disciplineMats.agua); // chuveiro
+          pipe(g, 'agua', -1.8, 2.25, -3.78, 4.3, 2.25, -3.78, 0.055);
+          pipe(g, 'agua', 4.3, 2.25, -3.78, 4.3, 0.98, -3.7, 0.045);
+          pipe(g, 'agua', 4.3, 2.25, -3.78, 5.45, 2.25, -3.78, 0.045);
+          pipe(g, 'agua', 5.45, 2.25, -3.78, 5.45, 2.25, -2.2, 0.045);
+          pipe(g, 'agua', 5.45, 2.25, -2.2, 5.45, 1.1, -2.2, 0.04);
+
+          // ESGOTO — coleta baixa com caimento até a prumada + ventilação.
+          pipe(g, 'esgoto', -1.25, 0, -3.6, -1.25, FLOOR_H, -3.6, 0.105);
+          pipe(g, 'esgoto', -1.02, 0.9, -3.78, -1.02, FLOOR_H, -3.78, 0.05);
+          pipe(g, 'esgoto', 5.45, 0.48, -3.6, -1.25, 0.3, -3.6, 0.09);
+          pipe(g, 'esgoto', -4.6, 0.38, -3.6, -1.25, 0.31, -3.6, 0.09);
+          pipe(g, 'esgoto', -4.6, 0.38, -3.3, -4.6, 0.38, -3.6, 0.08);
+          pipe(g, 'esgoto', -3.3, 0.82, -3.66, -3.3, 0.4, -3.62, 0.055);
+          pipe(g, 'esgoto', -5.5, 0.14, -1.3, -5.5, 0.14, -3.6, 0.065);
+          cylinder(g, 'esgoto', 0.11, 0.04, -5.5, 0.05, -1.3, disciplineMats.esgoto); // ralo
+          pipe(g, 'esgoto', 4.3, 0.88, -3.6, 4.3, 0.46, -3.6, 0.06);
+          pipe(g, 'esgoto', 5.45, 0.85, -2.2, 5.45, 0.5, -2.2, 0.055);
+          pipe(g, 'esgoto', 5.45, 0.5, -2.2, 5.45, 0.48, -3.6, 0.065);
+
+          // PLUVIAL — descidas externas no lado direito.
+          pipe(g, 'pluvial', 6.3, 0, -3.5, 6.3, FLOOR_H, -3.5, 0.09);
+          pipe(g, 'pluvial', 6.3, 0, 3.7, 6.3, FLOOR_H, 3.7, 0.09);
+          pipe(g, 'pluvial', 4.8, 0.12, 3.7, 6.3, 0.12, 3.7, 0.065);
+          cylinder(g, 'pluvial', 0.11, 0.04, 4.8, 0.05, 3.7, disciplineMats.pluvial); // ralo da sacada
+
+          // GÁS — prumada junto ao medidor até o fogão.
+          pipe(g, 'gas', 5.8, 0, -1.2, 5.8, FLOOR_H, -1.2, 0.05);
+          pipe(g, 'gas', 5.8, 1.95, -1.2, 5.8, 1.95, -3.6, 0.045);
+          pipe(g, 'gas', 5.8, 1.95, -3.6, 2.9, 1.95, -3.6, 0.045);
+          pipe(g, 'gas', 2.9, 1.95, -3.6, 2.9, 0.98, -3.6, 0.04);
+          if (index === 0) { // central de gás no térreo
+            box(g, 'gas', 0.9, 1.2, 0.6, 7.1, 0.6, -1.2, counterMat, true);
+            pipe(g, 'gas', 5.8, 0.6, -1.2, 6.65, 0.6, -1.2, 0.055);
+          }
+
+          // ELÉTRICA — prumada, quadro e circuitos no forro.
+          pipe(g, 'eletrica', -0.85, 0, -3.7, -0.85, FLOOR_H, -3.7, 0.04);
+          pipe(g, 'eletrica', -0.85, 2.0, -3.8, 0.6, 2.0, -3.8, 0.04);
+          pipe(g, 'eletrica', 0.6, 2.0, -3.8, 0.6, 2.58, -3.8, 0.04);
+          pipe(g, 'eletrica', 0.6, 2.58, -3.8, 0.6, 2.58, -1.8, 0.04);
+          pipe(g, 'eletrica', -4, 2.58, -1.8, 4.3, 2.58, -1.8, 0.04);
+          pipe(g, 'eletrica', -4, 2.58, -1.8, -4, 2.58, -2.2, 0.035);
+          pipe(g, 'eletrica', -3.8, 2.58, -1.8, -3.8, 2.58, 1.6, 0.035);
+          pipe(g, 'eletrica', 0, 2.58, -1.8, 0, 2.58, 1.2, 0.035);
+          pipe(g, 'eletrica', 3.8, 2.58, -1.8, 3.8, 2.58, 1.2, 0.035);
+          [[-4, -2.2], [-3.8, 1.6], [0, 1.2], [3.8, 1.2]].forEach(function (p) {
+            cylinder(g, 'eletrica', 0.19, 0.05, p[0], 2.56, p[1], disciplineMats.eletrica);
+          });
+          pipe(g, 'eletrica', -2, 2.58, -1.8, -2, 0.4, -1.8, 0.035); // tomadas na divisória
+          box(g, 'eletrica', 0.16, 0.24, 0.06, -1.9, 0.4, -1.8, disciplineMats.eletrica, false);
+
+          // TELECOM — prumada, rack e pontos.
+          pipe(g, 'telecom', -0.6, 0, -3.7, -0.6, FLOOR_H, -3.7, 0.035);
+          pipe(g, 'telecom', -0.6, 2.2, -3.75, 1.45, 2.2, -3.75, 0.035);
+          pipe(g, 'telecom', 1.45, 2.2, -3.75, 1.45, 2.48, -3.75, 0.035);
+          pipe(g, 'telecom', 1.45, 2.48, -3.75, 1.45, 2.48, -1.55, 0.035);
+          pipe(g, 'telecom', -3.8, 2.48, -1.55, 3.8, 2.48, -1.55, 0.035);
+          pipe(g, 'telecom', 3.8, 2.48, -1.55, 3.8, 0.45, -1.55, 0.03);
+          box(g, 'telecom', 0.16, 0.24, 0.06, 3.8, 0.45, -1.5, disciplineMats.telecom, false);
+          pipe(g, 'telecom', -3.8, 2.48, -1.55, -3.8, 0.45, -1.55, 0.03);
+          box(g, 'telecom', 0.16, 0.24, 0.06, -3.8, 0.45, -1.5, disciplineMats.telecom, false);
+
+          // SPDA — descidas externas no lado esquerdo.
+          pipe(g, 'spda', -6.3, 0, -3.5, -6.3, FLOOR_H, -3.5, 0.04);
+          pipe(g, 'spda', -6.3, 0, 3.5, -6.3, FLOOR_H, 3.5, 0.04);
+          if (index === 0) {
+            box(g, 'spda', 0.34, 0.34, 0.12, -6.3, 0.5, -3.5, disciplineMats.spda, false);
+            box(g, 'spda', 0.34, 0.34, 0.12, -6.3, 0.5, 3.5, disciplineMats.spda, false);
+          }
+        }
+
+        for (var i = 0; i < 3; i++) buildFloor(i);
+
+        // Cobertura: caixa d'água, ralos, malha do SPDA e antena.
+        var roof = new THREE.Group();
+        roof.position.y = 3 * FLOOR_H;
+        scene.add(roof);
+        box(roof, null, 12.4, 0.25, 8.4, 0, 0.125, 0, slabMat, true);
+        box(roof, null, 12.4, 0.6, 0.15, 0, 0.55, -4.12, wallMat, true).renderOrder = 2;
+        box(roof, null, 12.4, 0.6, 0.15, 0, 0.55, 4.12, wallMat, true).renderOrder = 2;
+        box(roof, null, 0.15, 0.6, 8.4, -6.12, 0.55, 0, wallMat, true).renderOrder = 2;
+        box(roof, null, 0.15, 0.6, 8.4, 6.12, 0.55, 0, wallMat, true).renderOrder = 2;
+        box(roof, null, 3, 1.6, 2.4, 2.5, 1.05, 0, counterMat, true); // casa de máquinas
+        cylinder(roof, null, 1.1, 1.4, -3.8, 0.95, -2.2, fixtureMat); // caixa d'água
+        cylinder(roof, null, 1.16, 0.14, -3.8, 1.72, -2.2, counterMat);
+        pipe(roof, 'agua', -3.8, 1.25, -2.2, -1.8, 1.25, -2.2, 0.07); // barrilete
+        pipe(roof, 'agua', -1.8, 1.25, -2.2, -1.8, 1.25, -3.6, 0.07);
+        pipe(roof, 'agua', -1.8, 1.25, -3.6, -1.8, 0, -3.6, 0.07);
+        pipe(roof, 'esgoto', -1.02, 0, -3.78, -1.02, 1.05, -3.78, 0.05); // ventilação
+        point(roof, 'esgoto', 0.09, -1.02, 1.08, -3.78);
+        cylinder(roof, 'pluvial', 0.14, 0.05, 5.4, 0.28, -3.2, disciplineMats.pluvial);
+        cylinder(roof, 'pluvial', 0.14, 0.05, 5.4, 0.28, 3.2, disciplineMats.pluvial);
+        pipe(roof, 'pluvial', 5.4, 0.2, -3.2, 6.3, 0.2, -3.5, 0.08);
+        pipe(roof, 'pluvial', 6.3, 0.2, -3.5, 6.3, 0, -3.5, 0.09);
+        pipe(roof, 'pluvial', 5.4, 0.2, 3.2, 6.3, 0.2, 3.7, 0.08);
+        pipe(roof, 'pluvial', 6.3, 0.2, 3.7, 6.3, 0, 3.7, 0.09);
+        // Malha de captação do SPDA + captores nos cantos.
+        pipe(roof, 'spda', -5.7, 0.9, -3.7, 5.7, 0.9, -3.7, 0.04);
+        pipe(roof, 'spda', -5.7, 0.9, 3.7, 5.7, 0.9, 3.7, 0.04);
+        pipe(roof, 'spda', -5.7, 0.9, -3.7, -5.7, 0.9, 3.7, 0.04);
+        pipe(roof, 'spda', 5.7, 0.9, -3.7, 5.7, 0.9, 3.7, 0.04);
+        [[-5.7, -3.7], [5.7, -3.7], [-5.7, 3.7], [5.7, 3.7]].forEach(function (p) {
+          pipe(roof, 'spda', p[0], 0.25, p[1], p[0], 1.55, p[1], 0.035);
+          point(roof, 'spda', 0.07, p[0], 1.6, p[1]);
+        });
+        pipe(roof, 'spda', -5.7, 0.9, -3.7, -6.3, 0.9, -3.5, 0.04);
+        pipe(roof, 'spda', -6.3, 0.9, -3.5, -6.3, 0, -3.5, 0.04);
+        pipe(roof, 'spda', -5.7, 0.9, 3.7, -6.3, 0.9, 3.5, 0.04);
+        pipe(roof, 'spda', -6.3, 0.9, 3.5, -6.3, 0, 3.5, 0.04);
+        pipe(roof, 'telecom', 4.8, 0.25, -2.8, 4.8, 2.5, -2.8, 0.04); // antena
+        pipe(roof, 'telecom', 4.35, 2.3, -2.8, 5.25, 2.3, -2.8, 0.025);
+        pipe(roof, 'telecom', 4.5, 1.95, -2.8, 5.1, 1.95, -2.8, 0.025);
+
+        var grid = new THREE.GridHelper(36, 36, 0x8a8a86, 0x8a8a86);
+        grid.position.y = -0.27;
+        grid.material.transparent = true;
+        grid.material.opacity = 0.22;
+        scene.add(grid);
+
+        // Câmera orbital simples (arrastar, pinça, botões de zoom).
+        var HOME = { theta: 0.62, phi: 1.06, radius: 24 };
+        var theta = HOME.theta, phi = HOME.phi, radius = HOME.radius;
+        var explode = 0;
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var autoRotate = !reducedMotion;
+        rotateBtn.setAttribute('aria-pressed', String(autoRotate));
+
+        function updateCamera() {
+          var targetY = 4.3 + explode * 1.7;
+          camera.position.set(
+            radius * Math.sin(phi) * Math.sin(theta),
+            targetY + radius * Math.cos(phi),
+            radius * Math.sin(phi) * Math.cos(theta)
+          );
+          camera.lookAt(0, targetY, 0);
+        }
+        function applyExplode() {
+          floorGroups.forEach(function (g, idx) {
+            g.position.y = idx * FLOOR_H + explode * idx * 1.5;
+          });
+          roof.position.y = 3 * FLOOR_H + explode * 4.5;
+        }
+
+        var pointers = {};
+        var lastPinch = 0;
+        stage.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return;
+          pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+          stage.setPointerCapture(e.pointerId);
+          if (autoRotate) {
+            autoRotate = false;
+            rotateBtn.setAttribute('aria-pressed', 'false');
+          }
+        });
+        stage.addEventListener('pointermove', function (e) {
+          var p = pointers[e.pointerId];
+          if (!p) return;
+          var ids = Object.keys(pointers);
+          if (ids.length === 2) {
+            p.x = e.clientX; p.y = e.clientY;
+            var a = pointers[ids[0]], b = pointers[ids[1]];
+            var dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (lastPinch > 0 && dist > 0) {
+              radius = Math.min(38, Math.max(13, radius * lastPinch / dist));
+            }
+            lastPinch = dist;
+            return;
+          }
+          theta -= (e.clientX - p.x) * 0.006;
+          phi = Math.min(1.45, Math.max(0.18, phi - (e.clientY - p.y) * 0.005));
+          p.x = e.clientX; p.y = e.clientY;
+        });
+        function endPointer(e) {
+          delete pointers[e.pointerId];
+          if (Object.keys(pointers).length < 2) lastPinch = 0;
+        }
+        stage.addEventListener('pointerup', endPointer);
+        stage.addEventListener('pointercancel', endPointer);
+        stage.addEventListener('wheel', function (e) {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          radius = Math.min(38, Math.max(13, radius * (e.deltaY > 0 ? 1.08 : 0.93)));
+        }, { passive: false });
+
+        document.getElementById('bim-zoom-in').addEventListener('click', function () {
+          radius = Math.max(13, radius * 0.85);
+        });
+        document.getElementById('bim-zoom-out').addEventListener('click', function () {
+          radius = Math.min(38, radius * 1.18);
+        });
+        rotateBtn.addEventListener('click', function () {
+          autoRotate = !autoRotate;
+          rotateBtn.setAttribute('aria-pressed', String(autoRotate));
+        });
+        explodeInput.addEventListener('input', function () {
+          explode = explodeInput.value / 100;
+          applyExplode();
+        });
+
+        function setDiscipline(name, visible, btn) {
+          disciplines[name].forEach(function (obj) { obj.visible = visible; });
+          btn.setAttribute('aria-pressed', String(visible));
+          btn.querySelector('.bim-toggle-state').textContent = visible ? 'visível' : 'oculto';
+        }
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var name = btn.getAttribute('data-discipline');
+            setDiscipline(name, btn.getAttribute('aria-pressed') !== 'true', btn);
+          });
+        });
+        resetBtn.addEventListener('click', function () {
+          theta = HOME.theta; phi = HOME.phi; radius = HOME.radius;
+          explode = 0; explodeInput.value = 0; applyExplode();
+          toggles.forEach(function (btn) {
+            setDiscipline(btn.getAttribute('data-discipline'), true, btn);
+          });
+          autoRotate = !reducedMotion;
+          rotateBtn.setAttribute('aria-pressed', String(autoRotate));
+        });
+
+        function resize() {
+          var w = stage.clientWidth, h = stage.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        var onScreen = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            onScreen = entries[0].isIntersecting;
+          }).observe(stage);
+        }
+        var last = performance.now();
+        function tick(now) {
+          requestAnimationFrame(tick);
+          var delta = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          if (!onScreen) return;
+          if (autoRotate) theta += delta * 0.22;
+          updateCamera();
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(tick);
       })();
     </script>
   </body>
