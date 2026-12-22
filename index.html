@@ -548,6 +548,33 @@
       .field textarea{min-height:0;resize:vertical}
       .field input::placeholder,.field textarea::placeholder{color:var(--ink-2);opacity:.75}
       .field [aria-invalid="true"]{border-color:#dc2626}
+      fieldset.field{border:0;margin:0;padding:0;min-width:0}
+      fieldset.field legend{
+        font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;
+        text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding:0;
+      }
+      .checks-hint{
+        font-family:"Archivo",system-ui,sans-serif;font-size:13.5px;font-weight:500;
+        text-transform:none;letter-spacing:0;color:var(--ink-2);margin-left:8px;
+      }
+      .checks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .check{
+        display:flex;align-items:center;gap:11px;min-height:52px;
+        padding:11px 14px;border:1.5px solid var(--line);background:var(--bg);
+        font-weight:600;font-size:15.5px;line-height:1.3;cursor:pointer;
+        transition:border-color .15s ease,background .15s ease;
+      }
+      .check:hover{border-color:var(--accent)}
+      .check input[type="checkbox"]{
+        width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;
+        accent-color:var(--accent);cursor:pointer;
+      }
+      .check:has(input:checked){border-color:var(--accent);background:color-mix(in srgb, var(--accent) 9%, var(--bg))}
+      .check:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+      fieldset.field[aria-invalid="true"] .check{border-color:#dc2626}
+      @media (max-width:900px){
+        .checks-grid{grid-template-columns:repeat(2,1fr)}
+      }
       .form-error{margin:18px 0 0;color:#dc2626;font-weight:700;font-size:15.5px}
       .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
       .form-actions p{margin:0;color:var(--ink-2);font-size:15px;max-width:36em}
@@ -1314,14 +1341,19 @@
                   <option>Ainda não definido</option>
                 </select>
               </label>
-              <label class="field"><span>O que você precisa</span>
-                <select name="interesse">
-                  <option>Projeto completo de instalações</option>
-                  <option>Instalações + SPDA</option>
-                  <option>Projeto para kits e industrialização</option>
-                  <option>SPDA</option>
-                </select>
-              </label>
+              <fieldset class="field field-wide" id="interesse-group">
+                <legend>O que você precisa *<span class="checks-hint">marque quantos quiser</span></legend>
+                <div class="checks-grid">
+                  <label class="check"><input type="checkbox" name="interesse" value="Água" /><span>Água</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Esgoto" /><span>Esgoto</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Pluvial" /><span>Pluvial</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Gás" /><span>Gás</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Elétrica" /><span>Elétrica</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Telecom" /><span>Telecom</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="SPDA" /><span>SPDA</span></label>
+                  <label class="check"><input type="checkbox" name="interesse" value="Projeto para kits e industrialização" /><span>Projeto para kits e industrialização</span></label>
+                </div>
+              </fieldset>
               <label class="field"><span>Etapa atual</span>
                 <select name="etapa">
                   <option>Estudo preliminar / concepção</option>
@@ -1331,7 +1363,7 @@
                   <option>Ainda definindo</option>
                 </select>
               </label>
-              <label class="field field-wide"><span>Tamanho aproximado</span>
+              <label class="field"><span>Tamanho aproximado</span>
                 <input name="tamanho" type="text" placeholder="Ex.: 2 torres, 120 unidades — ou 800 m²" />
               </label>
               <label class="field field-wide"><span>Mensagem</span>
@@ -1456,14 +1488,28 @@
         // Formulário de orçamento: monta a mensagem e abre WhatsApp ou e-mail.
         var budgetForm = document.getElementById('budget-form');
         if (budgetForm) {
+          // Ao marcar um item, tira o destaque de erro do grupo.
+          budgetForm.querySelectorAll('input[name="interesse"]').forEach(function (box) {
+            box.addEventListener('change', function () {
+              if (budgetForm.querySelector('input[name="interesse"]:checked')) {
+                document.getElementById('interesse-group').removeAttribute('aria-invalid');
+              }
+            });
+          });
           budgetForm.addEventListener('submit', function (event) {
             event.preventDefault();
             var channel = event.submitter && event.submitter.getAttribute('data-channel');
             var fields = {};
-            ['nome', 'cidade', 'tipo', 'sistema', 'interesse', 'etapa', 'tamanho', 'mensagem']
+            ['nome', 'cidade', 'tipo', 'sistema', 'etapa', 'tamanho', 'mensagem']
               .forEach(function (name) {
                 fields[name] = budgetForm.elements[name].value.trim();
               });
+            var interesseBoxes = Array.prototype.slice.call(
+              budgetForm.querySelectorAll('input[name="interesse"]'));
+            var interesses = interesseBoxes
+              .filter(function (box) { return box.checked; })
+              .map(function (box) { return box.value; });
+            var interesseGroup = document.getElementById('interesse-group');
             var required = [['nome', 'seu nome'], ['cidade', 'a cidade/UF da obra'], ['tipo', 'o tipo de obra']];
             var missing = [];
             var firstMissing = null;
@@ -1473,6 +1519,11 @@
               input.setAttribute('aria-invalid', String(empty));
               if (empty) { missing.push(item[1]); if (!firstMissing) firstMissing = input; }
             });
+            interesseGroup.setAttribute('aria-invalid', String(!interesses.length));
+            if (!interesses.length) {
+              missing.push('o que você precisa (marque pelo menos um item)');
+              if (!firstMissing) firstMissing = interesseBoxes[0];
+            }
             var errorBox = document.getElementById('form-error');
             if (missing.length) {
               errorBox.textContent = 'Falta preencher: ' + missing.join(', ') + '.';
@@ -1486,13 +1537,12 @@
             lines.push('Cidade/UF da obra: ' + fields.cidade);
             lines.push('Tipo de obra: ' + fields.tipo);
             if (fields.sistema) lines.push('Sistema construtivo: ' + fields.sistema);
-            lines.push('Preciso de: ' + fields.interesse);
+            lines.push('Preciso de:');
+            interesses.forEach(function (item) { lines.push('- ' + item); });
             lines.push('Etapa atual: ' + fields.etapa);
             if (fields.tamanho) lines.push('Tamanho aproximado: ' + fields.tamanho);
             if (fields.mensagem) lines.push('Mensagem: ' + fields.mensagem);
-            if (fields.interesse.indexOf('completo') !== -1 || fields.interesse.indexOf('+ SPDA') !== -1) {
-              lines.push('', 'Quero a proposta do projeto completo, do estudo preliminar ao liberado para obra.');
-            }
+            lines.push('', 'Quero a proposta do projeto completo, do estudo preliminar ao liberado para obra.');
             var text = lines.join('\n');
             if (channel === 'email') {
               var subject = 'Orçamento — ' + fields.tipo + ' em ' + fields.cidade;
