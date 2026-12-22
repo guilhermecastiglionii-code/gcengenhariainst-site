@@ -112,9 +112,11 @@
         background-size:56px 56px;
       }
       .hero-grid{
-        display:grid;grid-template-columns:1.05fr .95fr;gap:48px;
-        padding:72px 0 64px;align-items:center;
+        display:grid;grid-template-columns:1fr 1fr;gap:36px 44px;
+        padding:64px 0 56px;align-items:start;
       }
+      .hero-bim{grid-column:2;grid-row:1/span 2}
+      .hero-grid > .hero-stats{grid-column:1;margin-top:0}
       .hero-tag{
         display:inline-flex;align-items:center;gap:10px;
         font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;
@@ -154,41 +156,6 @@
       }
       .hero-facts dd{margin:0;font-weight:700;font-size:16px}
 
-      .diagram{
-        border:1.5px solid var(--line);background:var(--bg);
-        padding:20px 20px 14px;
-      }
-      .diagram-head{
-        display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-        padding-bottom:14px;border-bottom:1px solid var(--line-soft);margin-bottom:8px;
-      }
-      .diagram-head strong{font-size:15px;font-weight:800}
-      .diagram-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
-      .diagram svg{width:100%;height:auto;display:block}
-      .trace{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:.45;transition:opacity .2s ease,stroke .2s ease}
-      .pad{fill:var(--bg);stroke:var(--ink);stroke-width:2.5;opacity:.35;transition:opacity .2s ease,stroke .2s ease,fill .2s ease}
-      .trace-label{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;fill:var(--ink-2);transition:fill .2s ease}
-      .diagram[data-active] .trace{opacity:.12}
-      .diagram[data-active] .pad{opacity:.15}
-      .diagram[data-active] .trace-label{fill:var(--ink-2);opacity:.55}
-      .diagram[data-active="agua"] .t-agua,
-      .diagram[data-active="esgoto"] .t-esgoto,
-      .diagram[data-active="pluvial"] .t-pluvial,
-      .diagram[data-active="gas"] .t-gas,
-      .diagram[data-active="eletrica"] .t-eletrica,
-      .diagram[data-active="telecom"] .t-telecom{opacity:1;stroke:var(--accent);stroke-width:4}
-      .diagram[data-active="agua"] .p-agua,
-      .diagram[data-active="esgoto"] .p-esgoto,
-      .diagram[data-active="pluvial"] .p-pluvial,
-      .diagram[data-active="gas"] .p-gas,
-      .diagram[data-active="eletrica"] .p-eletrica,
-      .diagram[data-active="telecom"] .p-telecom{opacity:1;stroke:var(--accent);fill:var(--accent)}
-      .diagram[data-active="agua"] .l-agua,
-      .diagram[data-active="esgoto"] .l-esgoto,
-      .diagram[data-active="pluvial"] .l-pluvial,
-      .diagram[data-active="gas"] .l-gas,
-      .diagram[data-active="eletrica"] .l-eletrica,
-      .diagram[data-active="telecom"] .l-telecom{fill:var(--accent);opacity:1}
       .chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line-soft)}
       .chip{
         min-height:40px;padding:8px 14px;cursor:pointer;
@@ -333,8 +300,8 @@
         background:var(--bg);border:1px solid var(--line);border-radius:999px;
       }
 
-      /* ---------- projeto 3D / BIM ---------- */
-      .bim-grid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:24px;align-items:start}
+      /* ---------- projeto 3D / BIM (no topo) ---------- */
+      .hero-bim{min-width:0;scroll-margin-top:88px}
       .bim-viewer{border:1.5px solid var(--line);background:var(--bg);min-width:0}
       .bim-viewer-head{
         display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
@@ -343,7 +310,7 @@
       .bim-viewer-head strong{font-size:16px;font-weight:800}
       .bim-viewer-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
       .bim-stage{
-        position:relative;height:600px;overflow:hidden;touch-action:none;cursor:grab;
+        position:relative;height:460px;overflow:hidden;touch-action:none;cursor:grab;
         background-image:
           linear-gradient(var(--grid) 1px, transparent 1px),
           linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -365,52 +332,60 @@
       .bim-fallback{padding:48px 28px;color:var(--ink-2);font-size:16px;max-width:34em}
       .bim-fallback strong{color:var(--ink)}
       .bim-controls{
-        display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;
-        padding:16px 20px;border-top:1px solid var(--line-soft);
+        display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+        padding:14px 20px;border-top:1px solid var(--line-soft);
       }
-      .bim-explode{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600}
-      .bim-explode input[type="range"]{width:150px;accent-color:var(--accent);min-height:44px;cursor:pointer}
-      .bim-controls .chip{margin-left:auto}
-      .bim-side{min-width:0}
-      .bim-side h3{margin:0 0 10px;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
-      .bim-side > p{margin:0 0 20px;color:var(--ink-2);font-size:16px}
-      .bim-side > p strong{color:var(--ink)}
-      .bim-toggles{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
-      .bim-toggles li{border-bottom:1px solid var(--line-soft)}
+      .bim-explode{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600;flex:1 1 100%;order:3}
+      .bim-explode input[type="range"]{flex:1;width:auto;accent-color:var(--accent);min-height:44px;cursor:pointer}
+      .bim-controls .chip:last-child{margin-left:auto}
+      .bim-disciplines{padding:16px 20px 18px;border-top:1px solid var(--line-soft)}
+      .bim-disciplines-head{
+        display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+        margin-bottom:12px;
+      }
+      .bim-disciplines-head strong{font-size:15px;font-weight:800}
+      .bim-disciplines-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+      .bim-toggles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
       .bim-toggle{
-        display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
-        background:transparent;border:none;color:var(--ink);font-family:inherit;
-        padding:12px 4px;min-height:52px;
-        transition:opacity .15s ease;
+        display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+        background:transparent;border:1px solid var(--line-soft);border-radius:999px;color:var(--ink);
+        font-family:inherit;padding:8px 13px;min-height:44px;
+        transition:opacity .15s ease,border-color .15s ease;
       }
-      .bim-toggle .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1.5px solid rgba(0,0,0,.25)}
-      .bim-toggle .bim-toggle-name{font-weight:800;font-size:16px}
-      .bim-toggle .bim-toggle-desc{display:block;font-weight:500;font-size:13.5px;color:var(--ink-2)}
+      .bim-toggle:hover{border-color:var(--accent)}
+      .bim-toggle .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1.5px solid rgba(0,0,0,.25)}
+      .bim-toggle .bim-toggle-name{font-weight:700;font-size:14.5px}
       .bim-toggle .bim-toggle-state{
-        margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
-        color:var(--accent);text-transform:uppercase;letter-spacing:.06em;flex:none;
+        font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
+        color:var(--accent);text-transform:uppercase;letter-spacing:.05em;
       }
-      .bim-toggle[aria-pressed="false"]{opacity:.42}
+      .bim-toggle[aria-pressed="false"]{opacity:.45}
+      .bim-toggle[aria-pressed="false"] .bim-toggle-name{text-decoration:line-through}
       .bim-toggle[aria-pressed="false"] .bim-toggle-state{color:var(--ink-2)}
-      .bim-toggle:hover .bim-toggle-name{color:var(--accent)}
-      .bim-ifc{margin-top:22px;border:1.5px solid var(--line);background:var(--bg-2);padding:22px}
+      .bim-discipline-desc{margin:12px 0 0;font-size:14.5px;color:var(--ink-2);min-height:1.55em}
+      .bim-discipline-desc strong{color:var(--ink)}
+      .bim-note{
+        display:grid;grid-template-columns:1.1fr .9fr;gap:32px 56px;align-items:start;
+        border-top:1px solid var(--line-soft);padding:36px 0 64px;
+      }
+      .bim-note h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+      .bim-note-text p{margin:0 0 14px;color:var(--ink-2);font-size:16.5px;max-width:38em}
+      .bim-note-text p strong{color:var(--ink)}
+      .bim-note-action .btn{margin-top:16px;width:100%;justify-content:center}
+      .bim-ifc{border:1.5px solid var(--line);background:var(--bg);padding:22px}
       .bim-ifc .mono{font-size:12.5px;font-weight:600;color:var(--accent);display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
       .bim-ifc h4{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.2}
       .bim-ifc p{margin:0;color:var(--ink-2);font-size:15px}
       .bim-ifc p strong{color:var(--ink)}
       @media (max-width:1000px){
-        .bim-grid{grid-template-columns:minmax(0,1fr)}
-        .bim-stage{height:500px}
-        .bim-toggles{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+        .bim-stage{height:440px}
+        .bim-note{grid-template-columns:1fr;gap:24px}
       }
       @media (max-width:560px){
-        .bim-stage{height:420px}
+        .bim-stage{height:380px}
         .bim-viewer-head{padding:14px 16px}
         .bim-controls{padding:14px 16px}
-        .bim-controls .chip{margin-left:0}
-        .bim-explode{width:100%}
-        .bim-explode input[type="range"]{flex:1;width:auto}
-        .bim-toggles{grid-template-columns:1fr}
+        .bim-disciplines{padding:14px 16px 16px}
         .bim-hint{max-width:calc(100% - 130px)}
       }
 
@@ -493,7 +468,6 @@
       }
       .sticky-cta.managed{transform:translateY(160%);opacity:0;pointer-events:none}
       .sticky-cta.managed.show{transform:none;opacity:1;pointer-events:auto}
-      .bim-side > .btn{margin-top:18px;width:100%;justify-content:center}
 
       @media (max-width:900px){
         .pain{padding:52px 0 56px}
@@ -572,6 +546,8 @@
 
       @media (max-width:900px){
         .hero-grid{grid-template-columns:1fr;gap:40px;padding:52px 0 52px}
+        .hero-bim{grid-column:auto;grid-row:auto}
+        .hero-grid > .hero-stats{grid-column:auto}
         .services{grid-template-columns:1fr}
         .phases{grid-template-columns:1fr 1fr}
         .phase:nth-child(3){border-left:none}
@@ -679,58 +655,71 @@
               <a class="btn btn-ghost" href="#projeto-3d">Ver o projeto em 3D</a>
             </div>
             <p class="hero-micro">Fale <strong>direto com o engenheiro responsável</strong>. Envie a planta, o DWG ou o estudo que você já tiver — a proposta é <strong>por fase</strong>, você contrata só o que precisa.</p>
+          </div>
+
+          <div class="hero-bim" id="projeto-3d">
+            <div class="bim-viewer">
+              <div class="bim-viewer-head">
+                <strong>Pavimento tipo — instalações completas</strong>
+                <span>modelo de exemplo · BIM</span>
+              </div>
+              <div class="bim-stage" id="bim-stage" role="img" aria-label="Modelo 3D interativo de um prédio de três pavimentos com as instalações coloridas por disciplina: água, esgoto, pluvial, gás, elétrica, telecom e SPDA">
+                <div class="bim-fallback" id="bim-fallback" hidden>
+                  <p><strong>O visualizador 3D não carregou neste navegador.</strong></p>
+                  <p>O modelo mostra três pavimentos com água, esgoto, pluvial, gás, elétrica, telecom e SPDA coloridos por disciplina, modelados em Revit e compartilháveis em IFC. Fale com a GC Engenharia pelo WhatsApp para ver um modelo do seu projeto.</p>
+                </div>
+                <p class="bim-hint">arraste para girar · pinça ou +/− para aproximar</p>
+                <div class="bim-zoom">
+                  <button type="button" id="bim-zoom-out" aria-label="Afastar o modelo">−</button>
+                  <button type="button" id="bim-zoom-in" aria-label="Aproximar o modelo">+</button>
+                </div>
+              </div>
+              <div class="bim-controls">
+                <button class="chip" type="button" id="bim-rotate" aria-pressed="true">Girar automaticamente</button>
+                <label class="bim-explode" for="bim-explode">Afastar pavimentos
+                  <input type="range" id="bim-explode" min="0" max="100" value="0" step="1" />
+                </label>
+                <button class="chip" type="button" id="bim-reset">Reiniciar vista</button>
+              </div>
+              <div class="bim-disciplines">
+                <div class="bim-disciplines-head">
+                  <strong>Cada disciplina na sua cor</strong>
+                  <span>toque para mostrar ou esconder</span>
+                </div>
+                <ul class="bim-toggles">
+                  <li><button class="bim-toggle" type="button" data-discipline="agua" data-desc="Prumada e ramais de distribuição" aria-pressed="true"><span class="dot" style="background:#0057ff"></span><span class="bim-toggle-name">Água</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="esgoto" data-desc="Coleta dos aparelhos até a prumada" aria-pressed="true"><span class="dot" style="background:#b45309"></span><span class="bim-toggle-name">Esgoto</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="pluvial" data-desc="Ralos da cobertura e descidas" aria-pressed="true"><span class="dot" style="background:#0891b2"></span><span class="bim-toggle-name">Pluvial</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="gas" data-desc="Distribuição interna até os pontos de uso" aria-pressed="true"><span class="dot" style="background:#ca8a04"></span><span class="bim-toggle-name">Gás</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="eletrica" data-desc="Quadro, circuitos e pontos de luz" aria-pressed="true"><span class="dot" style="background:#dc2626"></span><span class="bim-toggle-name">Elétrica</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="telecom" data-desc="Infraestrutura interna de comunicação" aria-pressed="true"><span class="dot" style="background:#7c3aed"></span><span class="bim-toggle-name">Telecom</span><span class="bim-toggle-state">visível</span></button></li>
+                  <li><button class="bim-toggle" type="button" data-discipline="spda" data-desc="Captação na cobertura e descidas" aria-pressed="true"><span class="dot" style="background:#16a34a"></span><span class="bim-toggle-name">SPDA</span><span class="bim-toggle-state">visível</span></button></li>
+                </ul>
+                <p class="bim-discipline-desc" id="bim-discipline-desc">Gire o modelo, aproxime e afaste os pavimentos para conferir prumadas, ramais e conflitos — <strong>no projeto, não no canteiro</strong>.</p>
+              </div>
+            </div>
+          </div>
             <ul class="hero-stats" aria-label="A GC Engenharia em números">
               <li><strong>10 anos</strong><span>de experiência, da baixa renda ao alto padrão</span></li>
               <li><strong>7 disciplinas</strong><span>água, esgoto, pluvial, gás, elétrica, telecom e SPDA em um só modelo</span></li>
               <li><strong>5 sistemas</strong><span>construtivos: alvenarias, parede de concreto, drywall e Lightwall</span></li>
               <li><strong>4 fases</strong><span>do estudo preliminar ao liberado para obra</span></li>
             </ul>
-          </div>
-
-          <div class="diagram" id="diagram" aria-label="Diagrama dos sistemas projetados">
-            <div class="diagram-head">
-              <strong>Sistemas projetados</strong>
-              <span>toque para destacar</span>
+        </div>
+        <div class="wrap">
+          <div class="bim-note">
+            <div class="bim-note-text">
+              <h2>Veja o projeto antes da obra</h2>
+              <p>É assim que as instalações nascem na GC Engenharia: modeladas em Revit, disciplina por disciplina, compatibilizadas antes de chegar à obra.</p>
+              <p>Essa separação por sistema é o que permite conferir prumadas, ramais e conflitos com a estrutura e com as outras disciplinas — e resolver tudo <strong>na tela, não no canteiro</strong>.</p>
             </div>
-            <svg viewBox="0 0 640 400" role="img" aria-label="Trilhas de circuito representando água, esgoto, pluvial, gás, elétrica e telecom">
-              <!-- água -->
-              <path class="trace t-agua" d="M70 60 H300 V120 H470"/>
-              <circle class="pad p-agua" cx="70" cy="60" r="8"/>
-              <circle class="pad p-agua" cx="478" cy="120" r="8"/>
-              <text class="trace-label l-agua" x="492" y="126">ÁGUA</text>
-              <!-- esgoto -->
-              <path class="trace t-esgoto" d="M70 130 H200 V200 H380 V160 H470"/>
-              <circle class="pad p-esgoto" cx="70" cy="130" r="8"/>
-              <circle class="pad p-esgoto" cx="478" cy="160" r="8"/>
-              <text class="trace-label l-esgoto" x="492" y="166">ESGOTO</text>
-              <!-- pluvial -->
-              <path class="trace t-pluvial" d="M70 200 H140 V280 H320 V230 H470"/>
-              <circle class="pad p-pluvial" cx="70" cy="200" r="8"/>
-              <circle class="pad p-pluvial" cx="478" cy="230" r="8"/>
-              <text class="trace-label l-pluvial" x="492" y="236">PLUVIAL</text>
-              <!-- gás -->
-              <path class="trace t-gas" d="M70 270 H240 V330 H470"/>
-              <circle class="pad p-gas" cx="70" cy="270" r="8"/>
-              <circle class="pad p-gas" cx="478" cy="330" r="8"/>
-              <text class="trace-label l-gas" x="492" y="336">GÁS</text>
-              <!-- elétrica -->
-              <path class="trace t-eletrica" d="M120 30 V90 H420 V60 H540"/>
-              <circle class="pad p-eletrica" cx="120" cy="30" r="8"/>
-              <circle class="pad p-eletrica" cx="548" cy="60" r="8"/>
-              <text class="trace-label l-eletrica" x="492" y="46">ELÉTRICA</text>
-              <!-- telecom -->
-              <path class="trace t-telecom" d="M120 370 V310 H430 V285 H540"/>
-              <circle class="pad p-telecom" cx="120" cy="370" r="8"/>
-              <circle class="pad p-telecom" cx="548" cy="285" r="8"/>
-              <text class="trace-label l-telecom" x="492" y="271">TELECOM</text>
-            </svg>
-            <div class="chips" role="group" aria-label="Destacar um sistema no diagrama">
-              <button class="chip" type="button" data-system="agua" aria-pressed="false">Água</button>
-              <button class="chip" type="button" data-system="esgoto" aria-pressed="false">Esgoto</button>
-              <button class="chip" type="button" data-system="pluvial" aria-pressed="false">Pluvial</button>
-              <button class="chip" type="button" data-system="gas" aria-pressed="false">Gás</button>
-              <button class="chip" type="button" data-system="eletrica" aria-pressed="false">Elétrica</button>
-              <button class="chip" type="button" data-system="telecom" aria-pressed="false">Telecom</button>
+            <div class="bim-note-action">
+              <div class="bim-ifc">
+                <span class="mono">BIM · IFC</span>
+                <h4>Modelo aberto para compatibilizar</h4>
+                <p>O projeto em Revit pode ser exportado e compartilhado em <strong>IFC</strong>, o formato aberto do BIM. Assim, arquitetura, estrutura e construtora conferem as instalações no modelo deles, <strong>sem depender do mesmo software</strong> — e o conflito aparece na tela, não na obra.</p>
+              </div>
+              <a class="btn btn-primary" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais.%0A%0ATipo%20de%20obra%3A%20%0ACidade%2FUF%3A%20%0AFase%20do%20projeto%3A%20" target="_blank" rel="noopener">Quero meu projeto assim</a>
             </div>
           </div>
         </div>
@@ -765,65 +754,10 @@
         </div>
       </div>
 
-      <!-- ================= PROJETO 3D / BIM ================= -->
-      <section id="projeto-3d">
-        <div class="wrap">
-          <div class="sec-head"><span class="sec-num">01</span><h2>Veja o projeto antes da obra</h2></div>
-          <p class="sec-sub">É assim que as instalações nascem na GC Engenharia: modeladas em Revit, disciplina por disciplina, compatibilizadas antes de chegar à obra. Gire o modelo, aproxime e ligue ou desligue cada sistema.</p>
-
-          <div class="bim-grid">
-            <div class="bim-viewer">
-              <div class="bim-viewer-head">
-                <strong>Pavimento tipo — instalações completas</strong>
-                <span>modelo de exemplo · BIM</span>
-              </div>
-              <div class="bim-stage" id="bim-stage" role="img" aria-label="Modelo 3D interativo de um prédio de três pavimentos com as instalações coloridas por disciplina: água, esgoto, pluvial, gás, elétrica, telecom e SPDA">
-                <div class="bim-fallback" id="bim-fallback" hidden>
-                  <p><strong>O visualizador 3D não carregou neste navegador.</strong></p>
-                  <p>O modelo mostra três pavimentos com água, esgoto, pluvial, gás, elétrica, telecom e SPDA coloridos por disciplina, modelados em Revit e compartilháveis em IFC. Fale com a GC Engenharia pelo WhatsApp para ver um modelo do seu projeto.</p>
-                </div>
-                <p class="bim-hint">arraste para girar · pinça ou +/− para aproximar</p>
-                <div class="bim-zoom">
-                  <button type="button" id="bim-zoom-out" aria-label="Afastar o modelo">−</button>
-                  <button type="button" id="bim-zoom-in" aria-label="Aproximar o modelo">+</button>
-                </div>
-              </div>
-              <div class="bim-controls">
-                <button class="chip" type="button" id="bim-rotate" aria-pressed="true">Girar automaticamente</button>
-                <label class="bim-explode" for="bim-explode">Afastar pavimentos
-                  <input type="range" id="bim-explode" min="0" max="100" value="0" step="1" />
-                </label>
-                <button class="chip" type="button" id="bim-reset">Reiniciar vista</button>
-              </div>
-            </div>
-
-            <div class="bim-side">
-              <h3>Cada disciplina na sua cor</h3>
-              <p>Toque em um sistema para <strong>mostrar ou esconder</strong> no modelo. É essa separação que permite conferir prumadas, ramais e conflitos com a estrutura e com as outras disciplinas — <strong>no projeto, não no canteiro</strong>.</p>
-              <ul class="bim-toggles">
-                <li><button class="bim-toggle" type="button" data-discipline="agua" aria-pressed="true"><span class="dot" style="background:#0057ff"></span><span><span class="bim-toggle-name">Água</span><span class="bim-toggle-desc">Prumada e ramais de distribuição</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="esgoto" aria-pressed="true"><span class="dot" style="background:#b45309"></span><span><span class="bim-toggle-name">Esgoto</span><span class="bim-toggle-desc">Coleta dos aparelhos até a prumada</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="pluvial" aria-pressed="true"><span class="dot" style="background:#0891b2"></span><span><span class="bim-toggle-name">Pluvial</span><span class="bim-toggle-desc">Ralos da cobertura e descidas</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="gas" aria-pressed="true"><span class="dot" style="background:#ca8a04"></span><span><span class="bim-toggle-name">Gás</span><span class="bim-toggle-desc">Distribuição interna até os pontos de uso</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="eletrica" aria-pressed="true"><span class="dot" style="background:#dc2626"></span><span><span class="bim-toggle-name">Elétrica</span><span class="bim-toggle-desc">Quadro, circuitos e pontos de luz</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="telecom" aria-pressed="true"><span class="dot" style="background:#7c3aed"></span><span><span class="bim-toggle-name">Telecom</span><span class="bim-toggle-desc">Infraestrutura interna de comunicação</span></span><span class="bim-toggle-state">visível</span></button></li>
-                <li><button class="bim-toggle" type="button" data-discipline="spda" aria-pressed="true"><span class="dot" style="background:#16a34a"></span><span><span class="bim-toggle-name">SPDA</span><span class="bim-toggle-desc">Captação na cobertura e descidas</span></span><span class="bim-toggle-state">visível</span></button></li>
-              </ul>
-              <div class="bim-ifc">
-                <span class="mono">BIM · IFC</span>
-                <h4>Modelo aberto para compatibilizar</h4>
-                <p>O projeto em Revit pode ser exportado e compartilhado em <strong>IFC</strong>, o formato aberto do BIM. Assim, arquitetura, estrutura e construtora conferem as instalações no modelo deles, <strong>sem depender do mesmo software</strong> — e o conflito aparece na tela, não na obra.</p>
-              </div>
-              <a class="btn btn-primary" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais.%0A%0ATipo%20de%20obra%3A%20%0ACidade%2FUF%3A%20%0AFase%20do%20projeto%3A%20" target="_blank" rel="noopener">Quero meu projeto assim</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= SERVIÇOS ================= -->
       <section id="servicos" class="alt">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">02</span><h2>Serviços</h2></div>
+          <div class="sec-head"><span class="sec-num">01</span><h2>Serviços</h2></div>
           <p class="sec-sub">Instalações e SPDA projetados de forma integrada para a edificação e suas áreas comuns e de lazer — casas, prédios, comércios e galpões, em todo o território nacional.</p>
 
           <div class="services">
@@ -972,7 +906,7 @@
       <!-- ================= FASES ================= -->
       <section id="fases">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">03</span><h2>Todas as fases do projeto</h2></div>
+          <div class="sec-head"><span class="sec-num">02</span><h2>Todas as fases do projeto</h2></div>
           <p class="sec-sub">A GC Engenharia acompanha o projeto do início ao fim — ou entra na fase em que o seu projeto estiver.</p>
 
           <div class="phases">
@@ -1005,7 +939,7 @@
       <!-- ================= SOBRE ================= -->
       <section id="sobre" class="alt">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">04</span><h2>Quem projeta conhece a obra</h2></div>
+          <div class="sec-head"><span class="sec-num">03</span><h2>Quem projeta conhece a obra</h2></div>
           <div class="about-grid">
             <div>
               <p>
@@ -1126,7 +1060,7 @@
       <!-- ================= INSTAGRAM ================= -->
       <section id="instagram" class="alt">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">05</span><h2>GC Engenharia no Instagram</h2></div>
+          <div class="sec-head"><span class="sec-num">04</span><h2>GC Engenharia no Instagram</h2></div>
           <p class="sec-sub">Acompanhe o dia a dia dos projetos de instalações e SPDA da GC Engenharia.</p>
 
           <div class="ig-grid">
@@ -1171,7 +1105,7 @@
       <!-- ================= ORÇAMENTO ================= -->
       <section id="orcamento">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">06</span><h2>Pedir orçamento é simples</h2></div>
+          <div class="sec-head"><span class="sec-num">05</span><h2>Pedir orçamento é simples</h2></div>
           <p class="sec-sub">Você não precisa ter tudo pronto. Mande o que tiver e receba a proposta da fase que o seu projeto precisa.</p>
 
           <div class="budget-steps">
@@ -1234,7 +1168,7 @@
       <!-- ================= CONTATO ================= -->
       <section id="contato" class="contact">
         <div class="wrap">
-          <div class="sec-head"><span class="sec-num">07</span><h2>Peça seu orçamento</h2></div>
+          <div class="sec-head"><span class="sec-num">06</span><h2>Peça seu orçamento</h2></div>
           <p class="contact-sub">Conte o tipo de obra, a cidade e a fase do projeto — e, se tiver planta ou DWG, anexe na conversa. Atendimento em todo o território nacional.</p>
           <div class="contact-channels">
             <a class="contact-big" href="https://wa.me/5516996332043?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20de%20instala%C3%A7%C3%B5es%20prediais.%0A%0ATipo%20de%20obra%3A%20%0ACidade%2FUF%3A%20%0AFase%20do%20projeto%3A%20" target="_blank" rel="noopener"><small>WhatsApp</small>(16) 99633-2043</a>
@@ -1274,25 +1208,6 @@
 
     <script>
       (function () {
-        // Destaca um sistema por vez no diagrama do topo.
-        var diagram = document.getElementById('diagram');
-        var chips = diagram.querySelectorAll('.chip');
-        chips.forEach(function (chip) {
-          chip.addEventListener('click', function () {
-            var system = chip.getAttribute('data-system');
-            var already = diagram.getAttribute('data-active') === system;
-            if (already) {
-              diagram.removeAttribute('data-active');
-            } else {
-              diagram.setAttribute('data-active', system);
-            }
-            chips.forEach(function (c) {
-              c.setAttribute('aria-pressed', String(!already && c === chip));
-            });
-          });
-        });
-
-
         // Botão fixo de orçamento: sempre visível, some só na seção de contato.
         var stickyCta = document.getElementById('sticky-cta');
         var contactSection = document.getElementById('contato');
@@ -1324,6 +1239,8 @@
         var rotateBtn = document.getElementById('bim-rotate');
         var resetBtn = document.getElementById('bim-reset');
         var explodeInput = document.getElementById('bim-explode');
+        var disciplineDesc = document.getElementById('bim-discipline-desc');
+        var disciplineDescHome = disciplineDesc.innerHTML;
 
         function fail() {
           fallback.hidden = false;
@@ -1686,12 +1603,17 @@
         toggles.forEach(function (btn) {
           btn.addEventListener('click', function () {
             var name = btn.getAttribute('data-discipline');
-            setDiscipline(name, btn.getAttribute('aria-pressed') !== 'true', btn);
+            var visible = btn.getAttribute('aria-pressed') !== 'true';
+            setDiscipline(name, visible, btn);
+            var label = btn.querySelector('.bim-toggle-name').textContent;
+            disciplineDesc.innerHTML = '<strong>' + label + ':</strong> ' +
+              btn.getAttribute('data-desc') + (visible ? ' — visível no modelo.' : ' — oculto no modelo.');
           });
         });
         resetBtn.addEventListener('click', function () {
           theta = HOME.theta; phi = HOME.phi; radius = HOME.radius;
           explode = 0; explodeInput.value = 0; applyExplode();
+          disciplineDesc.innerHTML = disciplineDescHome;
           toggles.forEach(function (btn) {
             setDiscipline(btn.getAttribute('data-discipline'), true, btn);
           });
